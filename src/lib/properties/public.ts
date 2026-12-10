@@ -4,10 +4,14 @@ import { COMMERCIAL_TYPES, intentToTransaction, parseBudget, PROPERTY_TYPE_VALUE
 import { getLocality, localitiesInRegion } from "@/content/localities";
 import { getRegion } from "@/content/regions";
 
-/** Columns safe to expose publicly. Never add address_private, internal_notes, verification or sources. */
+/**
+ * Columns safe to expose publicly. Never add sub_locality (block / project), public_address, address_private,
+ * internal_notes, verification or sources: the website shows only the locality, so a visitor cannot find the
+ * house or owner without the consultancy.
+ */
 const PUBLIC_COLUMNS = `
-  p.id, p.property_code, p.slug, p.title, p.transaction_type, p.property_type, p.locality_slug, p.sub_locality,
-  p.public_address, p.price_amount, p.price_on_request, p.price_label, p.deposit_text, p.area_value, p.area_unit,
+  p.id, p.property_code, p.slug, p.title, p.transaction_type, p.property_type, p.locality_slug,
+  p.price_amount, p.price_on_request, p.price_label, p.deposit_text, p.area_value, p.area_unit,
   p.bedrooms, p.bathrooms, p.floor_label, p.total_floors, p.furnishing, p.parking_count, p.facing, p.possession_text,
   p.description, p.features, p.availability_status, p.is_featured, p.cover_image_url, p.video_url,
   p.seo_title, p.seo_description, p.published_at, p.updated_at, p.created_at`;
@@ -23,8 +27,6 @@ export interface PublicProperty {
   propertyType: string;
   localitySlug: string;
   localityName: string;
-  subLocality: string | null;
-  publicAddress: string | null;
   priceAmount: number | null;
   priceOnRequest: boolean;
   priceLabel: string | null;
@@ -70,8 +72,6 @@ function mapProperty(r: Row): PublicProperty {
     propertyType: String(r.property_type),
     localitySlug: String(r.locality_slug),
     localityName: getLocality(String(r.locality_slug))?.name ?? String(r.locality_slug),
-    subLocality: (r.sub_locality as string) || null,
-    publicAddress: (r.public_address as string) || null,
     priceAmount: num(r.price_amount),
     priceOnRequest: Boolean(r.price_on_request),
     priceLabel: (r.price_label as string) || null,
@@ -171,7 +171,7 @@ export async function searchProperties(f: SearchFilters, opts: { pageSize?: numb
   if (f.q) {
     const term = `%${f.q.replace(/[%_\\]/g, (m) => `\\${m}`).trim()}%`;
     const t = p(term);
-    where.push(`(p.title ilike ${t} or p.description ilike ${t} or p.sub_locality ilike ${t} or p.property_code ilike ${t} or p.locality_slug ilike ${t})`);
+    where.push(`(p.title ilike ${t} or p.description ilike ${t} or p.property_code ilike ${t} or p.locality_slug ilike ${t})`);
   }
 
   const order =

@@ -6,6 +6,7 @@ import type { AdminUser } from "@/lib/auth/session";
 import { AREA_UNITS, AVAILABILITY, FURNISHING, PROPERTY_TYPE_VALUES, PUBLISH_STATUS, TRANSACTION_TYPES } from "@/lib/constants";
 import { getLocality } from "@/content/localities";
 import { slugify } from "@/lib/format";
+import { privacyErrors } from "@/lib/properties/privacy";
 
 type Raw = Record<string, unknown>;
 const s = (v: unknown) => (v === null || v === undefined ? null : String(v));
@@ -447,6 +448,23 @@ export async function saveProperty(input: PropertyInput, user: AdminUser, id: st
     if (!input.priceOnRequest && input.priceAmount === null && !input.priceLabel) {
       fieldErrors.priceAmount = "Add a price, a price label, or tick 'Price on request' before publishing.";
     }
+    // Nothing on the public page may identify the owner or the exact address (see lib/properties/privacy).
+    Object.assign(
+      fieldErrors,
+      privacyErrors({
+        title: input.title,
+        slug: input.slug,
+        description: input.description,
+        features: input.features,
+        priceLabel: input.priceLabel,
+        depositText: input.depositText,
+        floorLabel: input.floorLabel,
+        facing: input.facing,
+        possessionText: input.possessionText,
+        seoTitle: input.seoTitle,
+        seoDescription: input.seoDescription,
+      }),
+    );
   }
   if (Object.keys(fieldErrors).length) {
     return { ok: false, message: "A few things need attention before this listing can be published.", fieldErrors };

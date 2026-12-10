@@ -63,7 +63,6 @@ export function PropertyCard({ p, priority = false }: { p: PublicProperty; prior
         </h3>
         <p className="mt-1.5 flex items-center gap-1.5 text-sm text-muted">
           <IconMapPin size={15} className="shrink-0 text-gold-ink" />
-          {p.subLocality ? `${p.subLocality}, ` : ""}
           {p.localityName} · {propertyTypeLabel(p.propertyType)}
         </p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">

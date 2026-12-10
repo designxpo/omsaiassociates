@@ -9,7 +9,7 @@ import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { TrackView } from "@/components/analytics/TrackView";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buttonClass } from "@/components/ui/Button";
-import { IconArea, IconBath, IconBed, IconCar, IconCheck, IconLayers, IconMapPin, IconPhone, IconSofa, IconWhatsApp, IconCompass, IconCalendar } from "@/components/ui/icons";
+import { IconArea, IconBath, IconBed, IconCar, IconCheck, IconLayers, IconMapPin, IconPhone, IconSofa, IconWhatsApp, IconCompass, IconCalendar, IconLock } from "@/components/ui/icons";
 import { getPropertyMedia, getPublicPropertyBySlug, getSimilarProperties } from "@/lib/properties/public";
 import { getLocality } from "@/content/localities";
 import { localityOptionGroups } from "@/content/options";
@@ -117,7 +117,11 @@ export default async function PropertyPage({ params }: { params: Params }) {
               <h1 className="mt-4 max-w-3xl display-lg text-charcoal">{p.title}</h1>
               <p className="mt-2 flex items-center gap-1.5 text-muted">
                 <IconMapPin size={17} className="text-gold-ink" />
-                {p.publicAddress ?? [p.subLocality, p.localityName, loc?.city].filter(Boolean).join(", ")}
+                {[p.localityName, loc?.city].filter(Boolean).join(", ")}
+              </p>
+              <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
+                <IconLock size={15} className="text-gold-ink" />
+                Exact location is shared once your visit is confirmed.
               </p>
             </div>
             <div className="md:text-right">

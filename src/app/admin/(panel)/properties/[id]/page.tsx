@@ -50,6 +50,9 @@ export default async function EditPropertyPage({ params, searchParams }: { param
     <>
       {notice && <Notice>{NOTICES[notice]}</Notice>}
       {sp.source_error === "1" && <Notice tone="red">Choose an existing contact or enter a name for a new one.</Notice>}
+      {sp.media_error === "private" && (
+        <Notice tone="red">Image descriptions are public — remove names, phone numbers and house or plot numbers. Nothing was changed.</Notice>
+      )}
       <PageHeader
         eyebrow={
           <Link href="/admin/properties/" className="hover:underline">

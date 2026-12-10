@@ -2,7 +2,8 @@ import { revalidatePath } from "next/cache";
 import { userWith } from "@/lib/auth/session";
 import { queryOne } from "@/lib/db";
 import { sameOrigin } from "@/lib/rate-limit";
-import { MAX_UPLOAD_BYTES, saveImage, sniffImage } from "@/lib/storage";
+import { MAX_UPLOAD_BYTES, sanitizeImage, saveImage, sniffImage } from "@/lib/storage";
+import { findPrivateDetail } from "@/lib/properties/privacy";
 import { audit } from "@/lib/admin/audit";
 import { isUuid } from "@/lib/admin/properties";
 
@@ -29,9 +30,20 @@ export async function POST(req: Request) {
   const type = sniffImage(bytes);
   if (!type) return Response.json({ ok: false, error: "Use a JPG, PNG, WebP or AVIF image." }, { status: 415 });
 
+  const alt = String(form?.get("alt") ?? "").trim().slice(0, 200) || null;
+  const altProblem = findPrivateDetail(alt);
+  if (altProblem) return Response.json({ ok: false, error: `Remove ${altProblem} from the image description.` }, { status: 400 });
+
+  let clean: Awaited<ReturnType<typeof sanitizeImage>>;
   try {
-    const url = await saveImage(propertyId, bytes, type);
-    const alt = String(form?.get("alt") ?? "").trim().slice(0, 200) || null;
+    // Strip GPS/camera metadata so a saved photo cannot reveal where the property is.
+    clean = await sanitizeImage(bytes, kind);
+  } catch {
+    return Response.json({ ok: false, error: "That image could not be read. Try exporting it again as JPG or PNG." }, { status: 415 });
+  }
+
+  try {
+    const url = await saveImage(propertyId, clean.bytes, clean);
     const row = await queryOne<{ id: string }>(
       `insert into property_media (property_id, media_type, url, alt_text, sort_order)
        values ($1, $2, $3, $4, coalesce((select max(sort_order) + 1 from property_media where property_id = $1), 0)) returning id`,

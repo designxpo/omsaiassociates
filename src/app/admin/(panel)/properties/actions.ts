@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { findPrivateDetail } from "@/lib/properties/privacy";
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth/session";
 import { can } from "@/lib/auth/permissions";
@@ -147,7 +148,10 @@ export async function mediaAction(fd: FormData) {
       for (let k = 0; k < ids.length; k++) await q.query("update property_media set sort_order = $2 where id = $1", [ids[k], k]);
     });
   } else if (op === "alt") {
-    await query("update property_media set alt_text = $2 where id = $1", [m.id, String(fd.get("alt") ?? "").trim().slice(0, 200) || null]);
+    const alt = String(fd.get("alt") ?? "").trim().slice(0, 200) || null;
+    // Image descriptions are public (alt text): keep owner names and door numbers out of them.
+    if (findPrivateDetail(alt)) redirect(`/admin/properties/${p.id}/?media_error=private#media`);
+    await query("update property_media set alt_text = $2 where id = $1", [m.id, alt]);
   }
   revalidatePath(`/property/${p.slug}/`);
   redirect(`/admin/properties/${p.id}/?media=1#media`);

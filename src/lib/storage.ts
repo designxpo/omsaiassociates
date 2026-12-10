@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile, unlink } from "node:fs/promises";
 import path from "node:path";
+import sharp from "sharp";
 
 /**
  * Listing media storage.
@@ -34,6 +35,21 @@ export function sniffImage(bytes: Uint8Array): { ext: string; mime: string } | n
   if (ascii(0, 4) === "RIFF" && ascii(8, 12) === "WEBP") return { ext: "webp", mime: "image/webp" };
   if (ascii(4, 8) === "ftyp" && ["avif", "avis"].includes(ascii(8, 12))) return { ext: "avif", mime: "image/avif" };
   return null;
+}
+
+/**
+ * Re-encode an upload before it is stored. Phone photos carry EXIF data — GPS coordinates of where they
+ * were taken, the camera, the time — which would reveal a listing's exact location to anyone who saves
+ * the image. sharp writes none of the input metadata unless asked, so the output is clean. The photo is
+ * turned upright first (EXIF orientation), capped at 2400 px and stored as WebP.
+ */
+export async function sanitizeImage(bytes: Uint8Array, kind: "image" | "floor-plan"): Promise<{ bytes: Uint8Array; ext: "webp"; mime: "image/webp" }> {
+  const out = await sharp(bytes, { failOn: "error", limitInputPixels: 80_000_000 })
+    .rotate()
+    .resize({ width: 2400, height: 2400, fit: "inside", withoutEnlargement: true })
+    .webp({ quality: kind === "floor-plan" ? 92 : 82 })
+    .toBuffer();
+  return { bytes: new Uint8Array(out), ext: "webp", mime: "image/webp" };
 }
 
 export async function saveImage(folder: string, bytes: Uint8Array, kind: { ext: string; mime: string }): Promise<string> {

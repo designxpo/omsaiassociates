@@ -23,6 +23,8 @@ async function insertProperty(over: Record<string, unknown>) {
     locality_slug: "green-park",
     address_private: "B-12, Private Lane",
     internal_notes: "Owner wants 2% commission",
+    sub_locality: "Q Block Hidden",
+    public_address: "Legacy Address Line 7",
     ...over,
   };
   const cols = Object.keys(row);
@@ -95,8 +97,13 @@ describe("public listing visibility", () => {
     expect(sitemap).toEqual(expect.arrayContaining([live]));
     expect(sitemap).not.toContain(sold);
 
-    const json = JSON.stringify(items);
+    const json = JSON.stringify(items) + JSON.stringify(await getPublicPropertyBySlug(live));
     expect(json).not.toContain("Private Lane");
     expect(json).not.toContain("commission");
+    // Block / project and any old public address line stay internal: visitors see only the locality.
+    expect(json).not.toContain("Q Block Hidden");
+    expect(json).not.toContain("Legacy Address");
+    // And they can't be confirmed by searching for them either.
+    expect((await searchProperties({ q: "Q Block Hidden" })).items).toHaveLength(0);
   });
 });

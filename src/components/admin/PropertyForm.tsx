@@ -151,11 +151,8 @@ export function PropertyForm({
             ))}
           </select>
         </Field>
-        <Field label="Block / sector / project" htmlFor="subLocality" error={e.subLocality} hint="Shown publicly, e.g. “M Block” or “DLF Camellias”.">
+        <Field label="Block / sector / project (internal)" htmlFor="subLocality" error={e.subLocality} hint="Never shown on the website, e.g. “M Block” or “DLF Camellias”. Visitors see only the locality.">
           <input id="subLocality" name="subLocality" defaultValue={v.subLocality} className={inputClass} />
-        </Field>
-        <Field label="Public address line" htmlFor="publicAddress" error={e.publicAddress} hint="Optional. Leave empty to show only the block and locality." className="md:col-span-2">
-          <input id="publicAddress" name="publicAddress" defaultValue={v.publicAddress} className={inputClass} />
         </Field>
         {canPrivate && (
           <Field label="Exact address (private)" htmlFor="addressPrivate" error={e.addressPrivate} hint="Never shown on the website." className="md:col-span-2">
@@ -224,7 +221,7 @@ export function PropertyForm({
       </Section>
 
       <Section title="Description & features">
-        <Field label="Description" htmlFor="description" error={e.description} className="md:col-span-2" hint="Plain, honest language. Blank lines start new paragraphs.">
+        <Field label="Description" htmlFor="description" error={e.description} className="md:col-span-2" hint="Public. Plain, honest language — no phone numbers, owner names, or house, plot or block numbers (publishing is blocked if any are found). Blank lines start new paragraphs.">
           <textarea id="description" name="description" rows={7} defaultValue={v.description} className={inputClass} />
         </Field>
         <Field label="Features (one per line)" htmlFor="features" error={e.features} className="md:col-span-2">
@@ -233,7 +230,7 @@ export function PropertyForm({
         <Field label="Cover image URL" htmlFor="coverImageUrl" error={e.coverImageUrl} hint="Set automatically from the first uploaded photo.">
           <input id="coverImageUrl" name="coverImageUrl" defaultValue={v.coverImageUrl} className={inputClass} />
         </Field>
-        <Field label="Video link" htmlFor="videoUrl" error={e.videoUrl} hint="https:// link to a walkthrough (YouTube etc.).">
+        <Field label="Video link" htmlFor="videoUrl" error={e.videoUrl} hint="https:// link to a walkthrough. Check it doesn’t show the house number, name plate, gate or street sign.">
           <input id="videoUrl" name="videoUrl" defaultValue={v.videoUrl} className={inputClass} />
         </Field>
       </Section>

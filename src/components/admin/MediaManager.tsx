@@ -59,6 +59,10 @@ export function MediaManager({ propertyId, items, coverUrl, storageReady }: { pr
           </label>
         </div>
       </div>
+      <p className="mt-3 text-xs text-muted">
+        Location and camera data are removed from every upload automatically. Avoid photos that show the house number, name plate, a car number plate
+        or a street sign.
+      </p>
       {!storageReady && <p className="mt-3 rounded-xl bg-[#fdf6e6] px-3 py-2 text-sm text-[#7a5200]">Image storage isn&rsquo;t configured for production. Add the SUPABASE_* storage variables to enable uploads.</p>}
       {error && (
         <p role="alert" className="mt-3 rounded-xl bg-[#fdf0ef] px-3 py-2 text-sm text-[#a3302f]">
