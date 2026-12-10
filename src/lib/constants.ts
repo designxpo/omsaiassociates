@@ -171,3 +171,48 @@ export type Role = (typeof ROLES)[number]["value"];
 export function labelOf<T extends readonly { value: string; label: string }[]>(list: T, value: string | null | undefined): string {
   return list.find((x) => x.value === value)?.label ?? value ?? "";
 }
+
+/* ------------------------------------------------------------------ mini CRM */
+
+export const ACTIVITY_TYPES = [
+  { value: "note", label: "Note" },
+  { value: "call", label: "Call" },
+  { value: "whatsapp", label: "WhatsApp" },
+  { value: "email", label: "Email" },
+  { value: "meeting", label: "Meeting" },
+] as const;
+
+export const CALL_OUTCOMES = [
+  { value: "connected", label: "Connected" },
+  { value: "no_answer", label: "No answer" },
+  { value: "busy", label: "Busy / call back" },
+  { value: "switched_off", label: "Switched off" },
+  { value: "wrong_number", label: "Wrong number" },
+] as const;
+
+export const LOST_REASONS = [
+  { value: "budget", label: "Budget mismatch" },
+  { value: "bought_elsewhere", label: "Bought / rented elsewhere" },
+  { value: "not_responding", label: "Not responding" },
+  { value: "plans_changed", label: "Plans changed" },
+  { value: "no_inventory", label: "No matching property" },
+  { value: "spam", label: "Spam / not genuine" },
+  { value: "other", label: "Other" },
+] as const;
+
+export const VISIT_STATUSES = [
+  { value: "scheduled", label: "Scheduled" },
+  { value: "completed", label: "Completed" },
+  { value: "cancelled", label: "Cancelled" },
+  { value: "no_show", label: "No-show" },
+] as const;
+
+export const SHORTLIST_STATUSES = [
+  { value: "suggested", label: "To share" },
+  { value: "shared", label: "Shared" },
+  { value: "interested", label: "Interested" },
+  { value: "not_interested", label: "Not interested" },
+] as const;
+
+/** Pipeline columns, in order. Closed stages sit at the end of the board. */
+export const PIPELINE: { value: LeadStatus; label: string }[] = LEAD_STATUSES.filter((s) => s.value !== "on_hold").map((s) => ({ ...s }));

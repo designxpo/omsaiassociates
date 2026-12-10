@@ -8,11 +8,14 @@ import { useEffect, useState } from "react";
 export interface NavItem {
   href: string;
   label: string;
-  icon: "dashboard" | "leads" | "properties" | "contacts" | "settings" | "users" | "integrations" | "account";
+  icon: "dashboard" | "today" | "leads" | "pipeline" | "properties" | "contacts" | "content" | "settings" | "users" | "integrations" | "account";
 }
 
 const ICONS: Record<NavItem["icon"], string> = {
   dashboard: "M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z",
+  today: "M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z",
+  pipeline: "M3 3h5v18H3V3zm6.5 0h5v12h-5V3zM16 3h5v8h-5V3z",
+  content: "M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM16 18H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z",
   leads: "M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z",
   properties: "M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z",
   contacts: "M20 0H4v2h16V0zM4 24h16v-2H4v2zM20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 2.75c1.24 0 2.25 1.01 2.25 2.25S13.24 11.25 12 11.25 9.75 10.24 9.75 9 10.76 6.75 12 6.75zM17 17H7v-1.5c0-1.67 3.33-2.5 5-2.5s5 .83 5 2.5V17z",
@@ -35,7 +38,11 @@ export function AdminNav({ items, userName, roleLabel }: { items: NavItem[]; use
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
 
-  const isActive = (href: string) => (href === "/admin/" ? pathname === "/admin/" || pathname === "/admin" : pathname.startsWith(href));
+  // The most specific matching item wins, so /admin/leads/board/ highlights Pipeline, not Leads.
+  const best = items
+    .filter((i) => (i.href === "/admin/" ? pathname === "/admin/" || pathname === "/admin" : pathname.startsWith(i.href)))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  const isActive = (href: string) => href === best;
 
   const nav = (
     <nav aria-label="Admin" className="flex h-full flex-col">

@@ -63,6 +63,13 @@ export function SettingsForm({ s }: { s: SiteSettings }) {
         {text("reverifyDays", "Re-verify live listings every (days)", String(s.reverifyDays), undefined, { inputMode: "numeric" })}
       </Group>
 
+      <Group title="Analytics & search engines" note="Paste the IDs from Google Analytics, Tag Manager, Search Console and Bing Webmaster Tools. Changes go live within a few minutes.">
+        {text("gaId", "Google Analytics 4 measurement ID", s.gaId, "Looks like G-XXXXXXXXXX. Use this or Tag Manager, not both for the same property.")}
+        {text("gtmId", "Google Tag Manager container ID", s.gtmId, "Looks like GTM-XXXXXXX.")}
+        {text("googleVerification", "Google Search Console verification", s.googleVerification, "From the HTML-tag method: only the content=\"…\" value.")}
+        {text("bingVerification", "Bing Webmaster verification", s.bingVerification, "From the meta-tag method: only the content value.")}
+      </Group>
+
       <div className="sticky bottom-4 flex justify-end rounded-2xl border border-[#ebe6dc] bg-white/85 p-3 backdrop-blur-xl">
         <button type="submit" disabled={pending} className={adminButton("primary")}>
           {pending ? "Saving…" : "Save settings"}

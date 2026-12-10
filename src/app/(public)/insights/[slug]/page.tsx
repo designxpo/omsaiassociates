@@ -9,13 +9,16 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { IconCheck } from "@/components/ui/icons";
 import { Photo } from "@/components/ui/Photo";
 import { INSIGHT_PHOTO } from "@/content/images";
-import { ARTICLES, getArticle } from "@/content/insights";
+import { ARTICLES } from "@/content/insights";
+import { getAllArticles, getArticleBySlug } from "@/lib/content/articles";
 import { getLocality } from "@/content/localities";
 import { BRAND, SITE_URL } from "@/content/site";
 import { formatDate, slugify } from "@/lib/format";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
-export const dynamicParams = false;
+// Built-in guides are pre-rendered; articles written in the admin render on first request.
+export const dynamicParams = true;
+export const revalidate = 300;
 
 export function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }));
@@ -25,11 +28,11 @@ type Params = Promise<{ slug: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
-  const a = getArticle(slug);
+  const a = await getArticleBySlug(slug);
   if (!a) return {};
   return pageMetadata({
-    title: a.title,
-    description: a.description,
+    title: a.seoTitle || a.title,
+    description: a.seoDescription || a.description,
     path: `/insights/${a.slug}/`,
     type: "article",
     publishedTime: a.publishedAt,
@@ -47,10 +50,10 @@ const CTA_COPY: Record<string, { title: string; intent: "buy" | "rent" | "sell" 
 
 export default async function ArticlePage({ params }: { params: Params }) {
   const { slug } = await params;
-  const a = getArticle(slug);
+  const a = await getArticleBySlug(slug);
   if (!a) notFound();
   const url = `${SITE_URL}/insights/${a.slug}/`;
-  const related = ARTICLES.filter((x) => x.slug !== a.slug && (x.category === a.category || x.relatedLocalities.some((l) => a.relatedLocalities.includes(l)))).slice(0, 3);
+  const related = (await getAllArticles()).filter((x) => x.slug !== a.slug && (x.category === a.category || x.relatedLocalities.some((l) => a.relatedLocalities.includes(l)))).slice(0, 3);
   const areas = a.relatedLocalities.map((s) => getLocality(s)).filter(Boolean) as NonNullable<ReturnType<typeof getLocality>>[];
   const cta = CTA_COPY[a.cta];
 

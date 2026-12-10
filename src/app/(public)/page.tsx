@@ -9,6 +9,7 @@ import {
   OwnersSection,
   ProcessSection,
   ServicesSection,
+  TestimonialsSection,
 } from "@/components/sections/home";
 import { BriefSection } from "@/components/sections/BriefSection";
 import { FAQSection } from "@/components/sections/FAQSection";
@@ -38,6 +39,7 @@ export default async function HomePage() {
       <ProcessSection />
       <ServicesSection />
       <OwnersSection />
+      <TestimonialsSection />
       <InsightsSection />
       <FAQSection faqs={HOME_FAQS} />
       <BriefSection placement="home_brief" />

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/content/site";
 import { REGIONS } from "@/content/regions";
 import { PUBLISHED_LOCALITIES } from "@/content/localities";
-import { ARTICLES } from "@/content/insights";
+import { getAllArticles } from "@/lib/content/articles";
 import { getPublishedSlugs } from "@/lib/properties/public";
 
 export const revalidate = 3600;
@@ -37,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: l.priority === 1 ? 0.85 : 0.7,
     })),
-    ...ARTICLES.map((a) => ({ url: url(`/insights/${a.slug}/`), lastModified: a.updatedAt, changeFrequency: "monthly" as const, priority: 0.6 })),
+    ...(await getAllArticles()).map((a) => ({ url: url(`/insights/${a.slug}/`), lastModified: a.updatedAt, changeFrequency: "monthly" as const, priority: 0.6 })),
     ...properties.map((p) => ({ url: url(`/property/${p.slug}/`), lastModified: p.updatedAt ?? undefined, changeFrequency: "weekly" as const, priority: 0.7 })),
   ];
 }

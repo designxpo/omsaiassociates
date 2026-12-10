@@ -68,9 +68,9 @@ export default async function IntegrationsPage({ searchParams }: { searchParams:
             <Row k="Email provider (RESEND_API_KEY + EMAIL_FROM)" ok={Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM)} />
             <Row k="Lead alert recipients" ok={Boolean(settings.notificationEmail)} hint={settings.notificationEmail || "Set in Settings → Operations."} />
             <Row k="Image storage" ok={storageMode() !== "none"} hint={storageMode() === "supabase" ? "Supabase Storage" : storageMode() === "local" ? "Local disk (development)" : "Set SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and SUPABASE_STORAGE_BUCKET."} />
-            <Row k="Google Analytics 4 (NEXT_PUBLIC_GA_ID)" ok={Boolean(process.env.NEXT_PUBLIC_GA_ID)} />
-            <Row k="Google Tag Manager (NEXT_PUBLIC_GTM_ID)" ok={Boolean(process.env.NEXT_PUBLIC_GTM_ID)} />
-            <Row k="Search Console verification" ok={Boolean(process.env.GOOGLE_SITE_VERIFICATION)} />
+            <Row k="Google Analytics 4 (Settings or NEXT_PUBLIC_GA_ID)" ok={Boolean(settings.gaId || process.env.NEXT_PUBLIC_GA_ID)} />
+            <Row k="Google Tag Manager (Settings or NEXT_PUBLIC_GTM_ID)" ok={Boolean(settings.gtmId || process.env.NEXT_PUBLIC_GTM_ID)} />
+            <Row k="Search Console verification" ok={Boolean(settings.googleVerification || process.env.GOOGLE_SITE_VERIFICATION)} />
             <Row k="Database" ok={Boolean(process.env.DATABASE_URL)} hint={process.env.DATABASE_URL ? "Postgres (DATABASE_URL)" : "Embedded local database — set DATABASE_URL for production."} />
           </ul>
         </Card>

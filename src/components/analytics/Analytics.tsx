@@ -4,9 +4,10 @@ import Script from "next/script";
  * Loads GA4 (NEXT_PUBLIC_GA_ID) and/or GTM (NEXT_PUBLIC_GTM_ID) only when configured,
  * and an optional Taco AI widget script (NEXT_PUBLIC_TACO_AI_WIDGET_SRC).
  */
-export function Analytics() {
-  const ga = process.env.NEXT_PUBLIC_GA_ID?.trim();
-  const gtm = process.env.NEXT_PUBLIC_GTM_ID?.trim();
+export function Analytics({ gaId, gtmId }: { gaId?: string; gtmId?: string } = {}) {
+  // IDs saved in Admin → Settings win; the environment variables remain a fallback.
+  const ga = gaId?.trim() || process.env.NEXT_PUBLIC_GA_ID?.trim();
+  const gtm = gtmId?.trim() || process.env.NEXT_PUBLIC_GTM_ID?.trim();
   const taco = process.env.NEXT_PUBLIC_TACO_AI_WIDGET_SRC?.trim();
   const safeId = (id: string) => /^[A-Z0-9-]+$/i.test(id);
 

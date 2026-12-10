@@ -143,6 +143,11 @@ export interface LeadRow {
   consentAt: string | null;
   externalRef: string | null;
   relatedProperty: { id: string; code: string; title: string; slug: string; publishStatus: string } | null;
+  alternatePhone: string | null;
+  dealValue: number | null;
+  commissionValue: number | null;
+  lostReason: string | null;
+  closedAt: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -199,6 +204,11 @@ function mapLead(r: Raw): LeadRow {
     relatedProperty: r.related_property_id
       ? { id: String(r.related_property_id), code: String(r.rp_code ?? ""), title: String(r.rp_title ?? ""), slug: String(r.rp_slug ?? ""), publishStatus: String(r.rp_status ?? "") }
       : null,
+    alternatePhone: s(r.alternate_phone),
+    dealValue: num(r.deal_value),
+    commissionValue: num(r.commission_value),
+    lostReason: s(r.lost_reason),
+    closedAt: iso(r.closed_at),
     createdAt: iso(r.created_at) ?? "",
     updatedAt: iso(r.updated_at) ?? "",
   };

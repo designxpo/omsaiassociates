@@ -45,7 +45,7 @@ All secrets live in environment variables only; `.env.example` lists every name 
 
 ## Photography
 
-The design is built around photographs. Each image position is a named slot (`src/content/images.ts`). Until a slot has a file, the site shows a quiet tonal surface. To fill one, save the photo as `assets/photos/<slot>.jpg` and run `npm run images`. Prompts for every slot, and the rules for using representative imagery honestly, are in [docs/IMAGE-PROMPTS.md](docs/IMAGE-PROMPTS.md).
+The design is built around photographs. Each image position is a named slot (`src/content/images.ts`). Until a slot has its own file, it borrows a related photograph. To fill one, save the photo as `assets/photos/<slot>.jpg` and run `npm run images`. Prompts for every slot, and the rules for using representative imagery honestly, are in [docs/IMAGE-PROMPTS.md](docs/IMAGE-PROMPTS.md).
 
 Real listing photos are uploaded per property in **Admin → Listings**.
 
@@ -66,6 +66,7 @@ Public pages show only listings that are **published and available**. Owner and 
 
 ## More
 
+- [docs/ADMIN-GUIDE.md](docs/ADMIN-GUIDE.md): running the site from the admin panel — leads and the mini CRM, listings, website content, settings.
 - [docs/SEO-AEO-GEO-PLAN.md](docs/SEO-AEO-GEO-PLAN.md): search, answer-engine and AI-search plan for Delhi NCR.
 - [docs/TACO-AI-INTEGRATION.md](docs/TACO-AI-INTEGRATION.md): the Taco AI connector and what is still needed from Taco AI.
 - [docs/CONTENT-NEEDED.md](docs/CONTENT-NEEDED.md): business details and content to supply before launch.

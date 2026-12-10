@@ -13,6 +13,8 @@ import { REGIONS } from "@/content/regions";
 import { BRAND, SITE_URL } from "@/content/site";
 import { REGION_PHOTO } from "@/content/images";
 import { getSettings } from "@/lib/settings";
+import { getPublishedTeam } from "@/lib/content/people";
+import Image from "next/image";
 import { pageMetadata } from "@/lib/seo";
 
 export const revalidate = 300;
@@ -44,7 +46,7 @@ const FAQS = [
 ];
 
 export default async function AboutPage() {
-  const s = await getSettings();
+  const [s, team] = await Promise.all([getSettings(), getPublishedTeam()]);
   const facts = [
     { icon: IconMapPin, k: "Focus", v: "Delhi · Gurugram · Noida" },
     { icon: IconHome, k: "Property", v: "Homes, commercial and plots" },
@@ -101,6 +103,32 @@ export default async function AboutPage() {
           </dl>
         </div>
       </section>
+
+      {team.length > 0 && (
+        <section className="pb-16 md:pb-24" aria-labelledby="team-title">
+          <div className="container-x">
+            <div id="team-title">
+              <SectionHeading eyebrow="The team" title="The people you'll work with" align="center" />
+            </div>
+            <ul className={`mt-12 grid gap-6 ${team.length >= 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "mx-auto max-w-3xl sm:grid-cols-2"}`}>
+              {team.map((m, i) => (
+                <li key={m.id} data-reveal style={{ "--i": i % 3 } as React.CSSProperties} className="flex flex-col items-center rounded-[1.5rem] bg-white p-7 text-center shadow-[var(--shadow-card)]">
+                  {m.photoUrl ? (
+                    <Image src={m.photoUrl} alt={m.name} width={160} height={160} className="h-28 w-28 rounded-full object-cover" />
+                  ) : (
+                    <span className="flex h-28 w-28 items-center justify-center rounded-full bg-forest font-display text-3xl text-champagne" aria-hidden>
+                      {m.name.slice(0, 1)}
+                    </span>
+                  )}
+                  <h3 className="mt-5 font-display text-xl text-charcoal">{m.name}</h3>
+                  <p className="text-sm text-gold-ink">{m.role}</p>
+                  {m.bio && <p className="mt-3 text-sm leading-relaxed text-muted">{m.bio}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <PrinciplesSection />
       <ProcessSection />

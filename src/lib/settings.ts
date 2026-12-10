@@ -22,6 +22,11 @@ export const settingsSchema = z.object({
   notificationEmail: z.string().trim().max(300).default(""),
   whatsappGreeting: z.string().trim().max(300).default("Hello Om Sai Associates, I'd like to discuss a property requirement."),
   reverifyDays: z.coerce.number().int().min(1).max(365).default(14),
+  /** Analytics and search-console IDs. Empty falls back to the server's environment variables. */
+  gaId: z.string().trim().max(30).regex(/^(G-[A-Z0-9]+)?$/i, "A GA4 ID looks like G-XXXXXXXXXX.").default(""),
+  gtmId: z.string().trim().max(30).regex(/^(GTM-[A-Z0-9]+)?$/i, "A Tag Manager ID looks like GTM-XXXXXXX.").default(""),
+  googleVerification: z.string().trim().max(120).regex(/^[A-Za-z0-9_-]*$/, "Paste only the content value of the Google meta tag.").default(""),
+  bingVerification: z.string().trim().max(120).regex(/^[A-Za-z0-9_-]*$/, "Paste only the content value of the Bing meta tag.").default(""),
   social: z
     .object({
       instagram: z.string().trim().max(300).default(""),

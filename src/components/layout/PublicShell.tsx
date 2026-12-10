@@ -22,7 +22,7 @@ export async function PublicShell({ children }: { children: React.ReactNode }) {
       <div className="h-14 bg-forest-deep md:hidden" aria-hidden />
       <MobileActionBar telHref={tel} whatsappHref={wa} />
       <JsonLd data={[organizationSchema(settings), websiteSchema()]} />
-      <Analytics />
+      <Analytics gaId={settings.gaId} gtmId={settings.gtmId} />
       <MotionRuntime />
     </>
   );

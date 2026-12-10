@@ -15,7 +15,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { IconCheck } from "@/components/ui/icons";
 import { LOCALITIES, PUBLISHED_LOCALITIES, getLocality, localitiesInRegion } from "@/content/localities";
 import { REGIONS, getRegion } from "@/content/regions";
-import { ARTICLES } from "@/content/insights";
+import { getAllArticles } from "@/lib/content/articles";
 import { propertyTypeLabel } from "@/lib/constants";
 import { getLocalityCounts, searchProperties } from "@/lib/properties/public";
 import { pageMetadata } from "@/lib/seo";
@@ -56,7 +56,7 @@ export default async function AreaPage({ params }: { params: Params }) {
   const r = getRegion(l.region)!;
   const listings = await safeListings(l.slug);
   const nearby = l.nearby.map((s) => getLocality(s)).filter((x) => x && x.published) as typeof LOCALITIES;
-  const articles = ARTICLES.filter((a) => a.relatedLocalities.includes(l.slug)).slice(0, 3);
+  const articles = (await getAllArticles()).filter((a) => a.relatedLocalities.includes(l.slug)).slice(0, 3);
 
   return (
     <>

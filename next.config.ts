@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   serverExternalPackages: ["@electric-sql/pglite", "postgres"],
+  // Admin forms that carry a photo (team members) post through server actions; the default limit is 1 MB.
+  experimental: { serverActions: { bodySizeLimit: "10mb" } },
   // SQL migrations are read at runtime; make sure they ship with every server function.
   outputFileTracingIncludes: { "/**": ["./supabase/migrations/**"] },
   images: {

@@ -12,7 +12,8 @@ import { PROPERTY_CATEGORIES } from "@/lib/constants";
 import { PRINCIPLES, PROCESS, SERVICES } from "@/content/site";
 import { PUBLISHED_LOCALITIES } from "@/content/localities";
 import { REGIONS } from "@/content/regions";
-import { ARTICLES } from "@/content/insights";
+import { getAllArticles } from "@/lib/content/articles";
+import { getPublishedTestimonials } from "@/lib/content/people";
 import { INSIGHT_PHOTO, REGION_PHOTO, photoForType } from "@/content/images";
 import type { PublicProperty } from "@/lib/properties/public";
 import { formatDate } from "@/lib/format";
@@ -433,8 +434,8 @@ export function PrinciplesSection() {
   );
 }
 
-export function InsightsSection() {
-  const items = ARTICLES.slice(0, 3);
+export async function InsightsSection() {
+  const items = (await getAllArticles()).slice(0, 3);
   return (
     <section className="py-16 md:py-28" aria-labelledby="insights-title">
       <div className="container-x">
@@ -504,5 +505,40 @@ export function ArticleCard({
         </p>
       </div>
     </article>
+  );
+}
+
+/** Real client testimonials added in Admin → Website content. Renders nothing until one is published with consent. */
+export async function TestimonialsSection() {
+  const items = (await getPublishedTestimonials()).slice(0, 6);
+  if (!items.length) return null;
+  return (
+    <section className="bg-surface py-16 md:py-28" aria-labelledby="testimonials-title">
+      <div className="container-x">
+        <div id="testimonials-title">
+          <SectionHeading
+            eyebrow="Client stories"
+            align="center"
+            title={
+              <>
+                In our clients&rsquo; <span className="accent">own words</span>
+              </>
+            }
+          />
+        </div>
+        <ul className={`mt-12 grid gap-5 ${items.length === 1 ? "mx-auto max-w-2xl" : items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"}`}>
+          {items.map((t, i) => (
+            <li key={t.id} data-reveal style={stagger(i % 3)} className="flex flex-col rounded-[1.5rem] bg-white p-7 shadow-[var(--shadow-card)]">
+              <span className="font-display text-5xl leading-none text-champagne" aria-hidden>
+                &ldquo;
+              </span>
+              <blockquote className="mt-2 flex-1 text-[1.02rem] leading-relaxed text-charcoal">{t.quote}</blockquote>
+              <p className="mt-6 text-sm font-medium text-charcoal">{t.name}</p>
+              {t.context && <p className="text-xs text-muted">{t.context}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

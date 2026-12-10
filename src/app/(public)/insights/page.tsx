@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ArticleCard } from "@/components/sections/home";
 import { BriefSection } from "@/components/sections/BriefSection";
-import { ARTICLES, ARTICLE_CATEGORIES } from "@/content/insights";
+import { getAllArticles } from "@/lib/content/articles";
 import { pageMetadata } from "@/lib/seo";
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -21,7 +21,9 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
 export default async function InsightsPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const category = typeof sp.category === "string" ? sp.category : "";
-  const list = category ? ARTICLES.filter((a) => a.category === category) : ARTICLES;
+  const all = await getAllArticles();
+  const categories = Array.from(new Set(all.map((a) => a.category)));
+  const list = category ? all.filter((a) => a.category === category) : all;
   return (
     <>
       <section className="pb-14 pt-10 md:pt-14">
@@ -45,7 +47,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: SP 
                   All
                 </Link>
               </li>
-              {ARTICLE_CATEGORIES.map((c) => (
+              {categories.map((c) => (
                 <li key={c}>
                   <Link
                     href={`/insights/?category=${encodeURIComponent(c)}`}

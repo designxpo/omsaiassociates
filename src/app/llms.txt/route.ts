@@ -1,7 +1,7 @@
 import { BRAND, SERVICES, SITE_URL } from "@/content/site";
 import { REGIONS } from "@/content/regions";
 import { localitiesInRegion } from "@/content/localities";
-import { ARTICLES } from "@/content/insights";
+import { getAllArticles } from "@/lib/content/articles";
 import { getSettings } from "@/lib/settings";
 
 export const revalidate = 3600;
@@ -34,7 +34,7 @@ export async function GET() {
   lines.push("");
 
   lines.push("## Guides", "");
-  for (const a of ARTICLES) lines.push(`- [${a.title}](${u(`/insights/${a.slug}/`)}): ${a.description}`);
+  for (const a of await getAllArticles()) lines.push(`- [${a.title}](${u(`/insights/${a.slug}/`)}): ${a.description}`);
   lines.push("");
 
   lines.push("## Company", "");

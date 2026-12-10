@@ -9,7 +9,7 @@ import { can } from "@/lib/auth/permissions";
 import { queryOne, transaction } from "@/lib/db";
 import { getLeadForUser } from "@/lib/admin/leads";
 import { audit } from "@/lib/admin/audit";
-import { LEAD_SOURCES, LEAD_STATUS_VALUES, LEAD_TYPE_VALUES, TIMELINES, labelOf, LEAD_STATUSES } from "@/lib/constants";
+import { ACTIVITY_TYPES, CALL_OUTCOMES, LEAD_SOURCES, LEAD_STATUS_VALUES, LEAD_TYPE_VALUES, LOST_REASONS, TIMELINES, labelOf, LEAD_STATUSES } from "@/lib/constants";
 import { normalisePhone } from "@/lib/phone";
 import { buildTacoPayload, createLead } from "@/lib/leads/service";
 import { sendLeadToTaco, tacoConfig } from "@/lib/integrations/taco";
@@ -41,15 +41,34 @@ export async function updateLeadAction(fd: FormData) {
   const followRaw = String(fd.get("next_follow_up_at") ?? "").trim();
   const followUp = LOCAL_DT.test(followRaw) ? followRaw : "";
   const note = String(fd.get("note") ?? "").trim().slice(0, 4000);
+  const typeRaw = String(fd.get("activity_type") ?? "note");
+  const activityType = ACTIVITY_TYPES.some((t) => t.value === typeRaw) ? typeRaw : "note";
+  const outcomeRaw = String(fd.get("outcome") ?? "");
+  const outcome = activityType === "call" && CALL_OUTCOMES.some((o) => o.value === outcomeRaw) ? outcomeRaw : "";
+
+  // Deal outcome: value and commission when won, a reason when lost.
+  const rupees = (k: string) => {
+    const v = String(fd.get(k) ?? "").replace(/[,\s₹]/g, "");
+    const n = Number(v);
+    return v && Number.isFinite(n) && n >= 0 ? Math.round(n) : null;
+  };
+  const won = nextStatus === "closed_won";
+  const lost = nextStatus === "closed_lost";
+  const dealValue = won ? rupees("deal_value") : lead.dealValue;
+  const commission = won ? rupees("commission_value") : lead.commissionValue;
+  const lostRaw = String(fd.get("lost_reason") ?? "");
+  const lostReason = lost ? (LOST_REASONS.some((r) => r.value === lostRaw) ? lostRaw : "other") : lead.lostReason;
 
   const changes: string[] = [];
   await transaction(async (q) => {
     await q.query(
       `update leads set status = $2, assigned_to = $3,
          next_follow_up_at = case when $4 = '' then null else ($4::timestamp at time zone 'Asia/Kolkata') end,
+         deal_value = $5, commission_value = $6, lost_reason = $7,
+         closed_at = case when $2 in ('closed_won', 'closed_lost') then coalesce(closed_at, now()) else null end,
          updated_at = now()
        where id = $1`,
-      [id, nextStatus, assignedTo, followUp],
+      [id, nextStatus, assignedTo, followUp, dealValue, commission, lostReason],
     );
     const log = (type: string, description: string, oldStatus: string | null = null, newStatus: string | null = null) =>
       q.query(
@@ -69,9 +88,19 @@ export async function updateLeadAction(fd: FormData) {
       changes.push("follow_up");
       await log("follow_up", followUp ? `Follow-up set for ${followUp.replace("T", " ")} IST.` : "Follow-up cleared.");
     }
-    if (note) {
-      changes.push("note");
-      await log("note", note);
+    if (won && (dealValue !== lead.dealValue || commission !== lead.commissionValue)) {
+      changes.push("deal");
+      const inr = (n: number | null) => (n === null ? "—" : `₹${n.toLocaleString("en-IN")}`);
+      await log("deal", `Deal value ${inr(dealValue)}, commission ${inr(commission)}.`);
+    }
+    if (lost && lostReason !== lead.lostReason) {
+      changes.push("lost_reason");
+      await log("deal", `Lost reason: ${labelOf(LOST_REASONS, lostReason ?? "other")}.`);
+    }
+    if (note || outcome || activityType !== "note") {
+      changes.push("activity");
+      const head = activityType === "note" ? "" : `${labelOf(ACTIVITY_TYPES, activityType)}${outcome ? ` — ${labelOf(CALL_OUTCOMES, outcome)}` : ""}`;
+      await log(activityType, [head, note].filter(Boolean).join(head && note ? ": " : "") || head);
     }
   });
 

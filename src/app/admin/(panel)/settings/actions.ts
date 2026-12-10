@@ -54,6 +54,10 @@ export async function saveSettingsAction(_prev: SettingsState, fd: FormData): Pr
     notificationEmail: notify,
     whatsappGreeting: t("whatsappGreeting") || undefined,
     reverifyDays: t("reverifyDays") || 14,
+    gaId: t("gaId").toUpperCase(),
+    gtmId: t("gtmId").toUpperCase(),
+    googleVerification: t("googleVerification"),
+    bingVerification: t("bingVerification"),
     social,
   });
   if (!parsed.success) {
