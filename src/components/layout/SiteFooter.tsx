@@ -15,7 +15,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
   const tel = telLink(settings.phone);
   const wa = whatsappLink(settings.whatsapp || settings.phone, settings.whatsappGreeting);
   const social = Object.entries(settings.social).filter(([, v]) => /^https?:\/\//.test(v));
-  const topAreas = PUBLISHED_LOCALITIES.slice(0, 8);
+  const topAreas = PUBLISHED_LOCALITIES.slice(0, 2);
   const year = new Date().getFullYear();
 
   return (
@@ -106,6 +106,11 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link className="text-champagne hover:text-white" href="/areas/">
+                All areas &rarr;
+              </Link>
+            </li>
           </ul>
         </nav>
 

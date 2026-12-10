@@ -13,7 +13,7 @@ export async function BriefSection({
   id = "share-requirement",
   form = "brief",
   title = "Tell us what you're looking for",
-  lede = "Many of the best properties in Delhi NCR are never advertised. Share your brief and a consultant will shortlist verified options from owners and our broker network.",
+  lede = "Many of the best homes are never advertised. Share your brief — we'll shortlist verified options.",
   defaults,
   eyebrow = "Share your requirement",
   points,
@@ -29,7 +29,7 @@ export async function BriefSection({
   placement?: string;
 }) {
   const settings = await getSettings();
-  const bullets = points ?? PROCESS.map((p) => `${p.title} — ${p.body}`);
+  const bullets = points ?? PROCESS.map((p) => p.title);
   return (
     <section id={id} className="scroll-mt-24 py-16 md:py-24" aria-labelledby={`${id}-title`}>
       <div className="container-x">
@@ -44,7 +44,7 @@ export async function BriefSection({
                 {title}
               </h2>
               <p className="mt-4 leading-relaxed text-ivory/80">{lede}</p>
-              <ul className="mt-8 space-y-4">
+              <ul className="mt-8 space-y-3.5">
                 {bullets.map((b) => (
                   <li key={b} className="flex gap-3 text-[0.95rem] leading-relaxed text-ivory/85">
                     <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-champagne/15 text-champagne">

@@ -1,1 +1,98 @@
-{}
+{
+  "consult-keys": {
+    "src": "/images/consult-keys.webp",
+    "width": 1448,
+    "height": 1086,
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABQAgCdASoQAAwAA4BaJbACdAYvXCmhi0sLuAAAzdPtlF8ouqst3+AKl3Ck080R6mC6vaZccDd0OrFbkArFlAAmWoRUNNfZGpAwS1qPHUnB3yKcjg4sG8H2PoGgGQe3yLxp6pHcQAAAAA=="
+  },
+  "footer-leaves": {
+    "src": "/images/footer-leaves.webp",
+    "width": 1536,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADwAQCdASoQAAsAA4BaJZQCdAEPh0tlqUAA/vWhZB+QTHw/Yq18NB07I6KfbAAA"
+  },
+  "hero-home": {
+    "src": "/images/hero-home.webp",
+    "width": 1672,
+    "height": 941,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAkAA4BaJbACdGuAAaRidEAA/RzIRA/6WMAyWVe2Bnq1D3fpfgce4wCBfO9nRI9I9tm6wxRMyU9I6alaCVzbiXDP5nNwCaN/M4T98AA="
+  },
+  "interior-living": {
+    "src": "/images/interior-living.webp",
+    "width": 1122,
+    "height": 1402,
+    "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JYgCdMoADgBL5E8YU+ONvewQAAPiuWkaTUasyL3Qzgp0BPsUUq63xorMeQPh9f5iuwCAGnKd0+wGr4CDPN1nwk4C/W1kc4vXhTK5WS0DDAFJr+u0dTjvxy5um0Z98FCeYYcvvsbtmtob+zgAAAA=="
+  },
+  "office-interior": {
+    "src": "/images/office-interior.webp",
+    "width": 1448,
+    "height": 1086,
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAAwAA4BaJZACdAD8UknwN6UAAP5OWLzBTbB4fDc4WMRd4quQqdb+/2dJUwvUUcapPa7k7cW892/C65nawSHRE2VNcPzmNMYK5DkZDoL2SjCaSUd9XwAA"
+  },
+  "region-central-delhi": {
+    "src": "/images/region-central-delhi.webp",
+    "width": 1586,
+    "height": 992,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAQCdASoQAAoAA4BaJYgAAY985CQA/oH2I8C4QJpa+WAmbclIrCkLdKrl3GX6n2L8mL4uK9YgpXSuRo0RPo4WUWI/6qQWiiMgAA=="
+  },
+  "region-gurugram": {
+    "src": "/images/region-gurugram.webp",
+    "width": 1586,
+    "height": 992,
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAoAA4BaJZACdAERHJKDkxkAAP7nWBOBSU8QCm5v+o+hh8x7vMcw2obT/G0qvxZVQEeLM6pBq2zIPBpRO3n2vyahezSppoyBMj9av0IQKaVAAAA="
+  },
+  "region-noida": {
+    "src": "/images/region-noida.webp",
+    "width": 1586,
+    "height": 992,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAQCdASoQAAoAA4BaJaACdADbLaQAAM3dmIekIOXiUMCEghAnBw5+dJabCJeB33wCmKbpsGzb4hgP4l3gh2dKZdhQGBrLzDXGAA=="
+  },
+  "region-south-delhi": {
+    "src": "/images/region-south-delhi.webp",
+    "width": 1585,
+    "height": 992,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAoAA4BaJZgCdAywC1iCbCQAAP7Qd7aQ5w568QbpBax6SOgsWiXBh8WWJvWDX2DEz+Rux0esDwju5iptpNrdmYT/RPfe9bDq9Yc59AA="
+  },
+  "region-west-delhi": {
+    "src": "/images/region-west-delhi.webp",
+    "width": 1585,
+    "height": 992,
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAQCdASoQAAoAA4BaJZACdAD7fH1BRoAA/kLPRzjWUdyfMSJzmnYlPi9M53Q6DrjwYdn+Y+UTf51Blu1peUaSIKEW3vJD2XnVXlIZRqxzvN0CQY5e3Umw3V0GgAAA"
+  },
+  "type-apartment": {
+    "src": "/images/type-apartment.webp",
+    "width": 1448,
+    "height": 1086,
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQAAwAA4BaJbACdAEU3P0LqBtcQAD+3wylkK2Xm8b/WAMHuhoOSulvkXaPA8qs3rN32TokNXqqV/9OiBzdRn4f1Au1VEPuLMZpmCOTdaDwkQAA"
+  },
+  "type-builder-floor": {
+    "src": "/images/type-builder-floor.webp",
+    "width": 1448,
+    "height": 1086,
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQAgCdASoQAAwAA4BaJZgC7AYvNVnu/qr89AAA/uN7AtQhAqwLRQTWvVlYsq+b/gyJJX8KqTpGdQVV417kFJAkzwgd97wsR3FFftOkZTtOkSwzOjmLpyiSPDjN1Z9gfEYkAA=="
+  },
+  "type-commercial": {
+    "src": "/images/type-commercial.webp",
+    "width": 1448,
+    "height": 1086,
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQAgCdASoQAAwAA4BaJbACdAEX/jPmiKqAAP7N63ckADZBmG4Va3CDxSfEwO7AiKZBMmk1idgm/uqT3cWRPATQQ5VTD48WxR/gKtfnM3KY+OFke9pD2/fwZUYmVkM0xjWTgA+acgAAAA=="
+  },
+  "type-farmhouse": {
+    "src": "/images/type-farmhouse.webp",
+    "width": 1448,
+    "height": 1086,
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQAgCdASoQAAwAA4BaJagCdAECqavc7pAAAP7k7RyTPK6cMU1mx2B/DVc4OIP96PrLVaOfi2smgdF+/yTuDD4M2NrSnuOx2WM0IJ599kidtPkRMVW7gezOjj8skBeYUnMJExAA"
+  },
+  "type-independent-house": {
+    "src": "/images/type-independent-house.webp",
+    "width": 1448,
+    "height": 1086,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAwAA4BaJaACdAYt9zkcD3fN7AD+2XdTJXFCCKr+6ozY9ZeS+xZauEq5x8oPaR7Eaas5oVjZOGNfZK/dEkamRmAI0B/ntk7xtTk3Pn3nlsy4QpgAAA=="
+  },
+  "type-plot": {
+    "src": "/images/type-plot.webp",
+    "width": 1448,
+    "height": 1086,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAQCdASoQAAwAA4BaJQBdgBsvfXYAAP7RE2j4GgiwvqoSW4/MzhpuaI2haSO+HDDUWH4yhSkyCTiQsjRu6wyarY85yTzFb0o+gxhJmjwAAA=="
+  }
+}

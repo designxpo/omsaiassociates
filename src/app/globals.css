@@ -17,8 +17,8 @@
   --color-success: #287a57;
   --color-error: #b54747;
 
-  --font-display: var(--font-playfair), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --radius-card: 1.5rem;
   --shadow-card: 0 1px 2px rgb(21 59 47 / 0.04), 0 8px 24px -12px rgb(21 59 47 / 0.18);
@@ -42,7 +42,6 @@
     background: var(--color-ivory);
     color: var(--color-charcoal);
     font-family: var(--font-sans);
-    font-feature-settings: "cv11", "ss01";
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -51,11 +50,11 @@
   h3,
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
     font-weight: 500;
   }
   h1 {
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
   }
   ::selection {
     background: var(--color-champagne-soft);
@@ -213,22 +212,22 @@
   }
   /* Accent words inside display headings. */
   .accent {
-    font-style: italic;
     color: var(--color-forest);
+    font-weight: 400;
   }
   .accent-light {
-    font-style: italic;
     color: var(--color-champagne);
+    font-weight: 400;
   }
   .display-xl {
-    font-size: clamp(2.6rem, 6vw, 4.6rem);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
+    font-size: clamp(2.4rem, 5.4vw, 4.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
   }
   .display-lg {
-    font-size: clamp(2.1rem, 4.2vw, 3.35rem);
-    line-height: 1.06;
-    letter-spacing: -0.025em;
+    font-size: clamp(1.9rem, 3.8vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
   }
 
   /* Pressable: immediate feedback on press, released softly. */

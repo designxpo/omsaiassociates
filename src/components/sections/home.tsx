@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Photo } from "@/components/ui/Photo";
 import { Carousel } from "@/components/ui/Carousel";
 import { PropertyCard } from "@/components/property/PropertyCard";
-import { IconArrowRight, IconBuilding, IconCheck, IconCompass, IconDocument, IconHandshake, IconHome, IconKey, IconLock, IconShield, IconUsers } from "@/components/ui/icons";
+import { IconArrowRight, IconBuilding, IconCompass, IconDocument, IconHandshake, IconHome, IconKey, IconLock, IconMapPin, IconShield, IconUsers } from "@/components/ui/icons";
 import { localityOptionGroups, regionOptions } from "@/content/options";
 import { PROPERTY_CATEGORIES } from "@/lib/constants";
 import { PRINCIPLES, PROCESS, SERVICES } from "@/content/site";
@@ -41,9 +41,8 @@ export function HomeHero() {
             <h1 id="hero-title" className="display-xl rise mt-6 text-charcoal" style={stagger(1)}>
               Find a place that <span className="accent">feels like yours.</span>
             </h1>
-            <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-muted" style={stagger(2)}>
-              Builder floors, family homes, apartments and commercial space across South Delhi, central Delhi, Gurugram and Noida — shortlisted by a
-              consultant who checks before you visit.
+            <p className="rise mt-6 max-w-md text-lg leading-relaxed text-muted" style={stagger(2)}>
+              Homes and workspaces across Delhi NCR — checked before you visit.
             </p>
             <div className="rise mt-9 flex flex-wrap items-center gap-x-6 gap-y-4" style={stagger(3)}>
               <ArrowLink href="/share-requirement/">Speak to a Consultant</ArrowLink>
@@ -54,14 +53,6 @@ export function HomeHero() {
                 Browse properties
               </Link>
             </div>
-            <ul className="rise mt-10 hidden flex-wrap gap-x-5 gap-y-2 text-sm text-muted sm:flex" style={stagger(4)} aria-label="Services">
-              {["Buy", "Sell", "Rent", "Commercial", "Leasing"].map((s, i) => (
-                <li key={s} className="flex items-center gap-5">
-                  {i > 0 && <span className="h-1 w-1 rounded-full bg-champagne" aria-hidden />}
-                  {s}
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Small screens: the photograph becomes a rounded card under the copy. */}
@@ -70,14 +61,11 @@ export function HomeHero() {
           </div>
 
           <div className="relative hidden h-full lg:col-span-6 lg:block">
-            <div className="rise material absolute bottom-48 right-6 flex max-w-[17rem] items-start gap-3 rounded-2xl p-4 shadow-[var(--shadow-float)]" style={stagger(6)}>
+            <div className="rise material absolute bottom-48 right-6 flex items-center gap-3 rounded-full py-2 pl-2 pr-5 shadow-[var(--shadow-float)]" style={stagger(6)}>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest text-white">
                 <IconShield size={17} />
               </span>
-              <p className="text-sm leading-snug text-charcoal">
-                <strong className="block font-semibold text-forest">Checked before you visit</strong>
-                Availability and key facts confirmed with the owner first.
-              </p>
+              <span className="text-sm font-medium text-forest">Verified before every visit</span>
             </div>
           </div>
         </div>
@@ -93,27 +81,24 @@ export function HomeHero() {
 }
 
 const ABOUT_POINTS = [
-  { icon: IconShield, title: "Verified before you visit", body: "We confirm availability and key facts with the owner before sharing a property." },
-  { icon: IconLock, title: "Your details stay private", body: "Owner details and exact addresses are shared only with permission." },
-  { icon: IconUsers, title: "One consultant, start to finish", body: "From your first call to the final paperwork, you deal with the same person." },
+  { icon: IconShield, title: "Verified before you visit" },
+  { icon: IconLock, title: "Private by default" },
+  { icon: IconUsers, title: "One consultant, start to finish" },
 ];
 
 export function AboutIntro() {
   return (
     <section className="py-16 md:py-28" aria-labelledby="about-title">
-      <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
         <div data-reveal="scale" className="relative lg:col-span-6">
           <div className="organic relative aspect-[5/4] overflow-hidden lg:aspect-[4/5]">
             <Photo slot="interior-living" sizes="(min-width: 1024px) 45vw, 100vw" />
           </div>
-          <div className="absolute -bottom-6 left-4 right-4 flex items-center gap-4 rounded-2xl bg-white p-4 shadow-[var(--shadow-float)] sm:left-auto sm:right-8 sm:max-w-xs">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ivory text-forest">
-              <IconCompass size={22} />
+          <div className="absolute left-4 top-4 flex items-center gap-3 rounded-full bg-white py-2 pl-2 pr-5 shadow-[var(--shadow-float)] sm:-bottom-6 sm:left-8 sm:top-auto">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ivory text-forest">
+              <IconCompass size={19} />
             </span>
-            <p className="text-sm leading-snug text-muted">
-              <strong className="block font-display text-lg font-medium text-charcoal">Green Park &amp; Hauz Khas</strong>
-              Our home ground in South Delhi
-            </p>
+            <span className="font-display text-lg text-charcoal">Green Park &amp; Hauz Khas</span>
           </div>
         </div>
         <div className="lg:col-span-6">
@@ -125,19 +110,16 @@ export function AboutIntro() {
                   More than just <span className="accent">real estate.</span>
                 </>
               }
-              lede="Property decisions deserve thoughtful guidance. Om Sai Associates helps buyers, sellers, tenants, landlords and businesses find the right opportunity — with a personal, consultancy-led approach."
+              lede="Personal, consultancy-led guidance for every property decision."
             />
           </div>
-          <ul className="mt-10 space-y-6">
+          <ul className="mt-10 border-t border-forest/10">
             {ABOUT_POINTS.map((p, i) => (
-              <li key={p.title} data-reveal style={stagger(i + 1)} className="flex gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-forest text-champagne">
-                  <p.icon size={22} />
+              <li key={p.title} data-reveal style={stagger(i + 1)} className="flex items-center gap-5 border-b border-forest/10 py-5">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-forest text-champagne">
+                  <p.icon size={20} />
                 </span>
-                <div>
-                  <h3 className="font-display text-xl text-charcoal">{p.title}</h3>
-                  <p className="mt-1 leading-relaxed text-muted">{p.body}</p>
-                </div>
+                <span className="font-display text-xl text-charcoal md:text-[1.4rem]">{p.title}</span>
               </li>
             ))}
           </ul>
@@ -164,10 +146,9 @@ export function FeaturedProperties({ items }: { items: PublicProperty[] }) {
                 Selected <span className="accent">opportunities</span>
               </>
             }
-            lede="Listings our consultants are actively handling, checked for availability."
             action={
               <ButtonLink href="/properties/" variant="secondary">
-                View all properties <IconArrowRight size={18} />
+                View all <IconArrowRight size={18} />
               </ButtonLink>
             }
           />
@@ -184,9 +165,10 @@ export function FeaturedProperties({ items }: { items: PublicProperty[] }) {
   );
 }
 
-export function CategoryGrid({ counts, hasListings }: { counts: Record<string, number>; hasListings: boolean }) {
+/** Photo-first property types: the picture carries the category, a short title names it. */
+export function CategoryGrid({ counts }: { counts: Record<string, number> }) {
   return (
-    <section className="bg-surface py-16 md:py-24" aria-labelledby="categories-title">
+    <section className="bg-surface py-16 md:py-28" aria-labelledby="categories-title">
       <div className="container-x">
         <div id="categories-title">
           <SectionHeading
@@ -196,41 +178,48 @@ export function CategoryGrid({ counts, hasListings }: { counts: Record<string, n
                 Every kind of property, <span className="accent">one consultant</span>
               </>
             }
-            lede="From South Delhi builder floors to Gurugram offices. Many of the best homes are shared privately, before or instead of a public listing — so tell us what you need."
+            action={
+              <ButtonLink href="/properties/" variant="secondary">
+                All properties <IconArrowRight size={18} />
+              </ButtonLink>
+            }
           />
         </div>
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PROPERTY_CATEGORIES.map((c, i) => {
             const n = counts[c.key] ?? 0;
             return (
               <li key={c.key} data-reveal style={stagger(i % 3)}>
-                <Link href={`/properties/?${c.query}`} className="group lift relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-white shadow-[var(--shadow-card)]">
-                  <div className="zoom-img relative aspect-[4/3] overflow-hidden">
-                    <Photo slot={photoForType(c.key)} alt="" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" />
-                    <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-forest shadow-sm">
-                      {n > 0 ? `${n} live` : hasListings ? "On request" : "Shared on request"}
-                    </span>
+                <Link
+                  href={`/properties/?${c.query}`}
+                  className="group lift relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-[1.5rem] text-white"
+                >
+                  <div className="zoom-img absolute inset-0">
+                    <Photo slot={photoForType(c.key)} alt="" label="none" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" />
                   </div>
-                  <div className="flex flex-1 items-end justify-between gap-4 p-6">
-                    <span>
-                      <span className="block font-display text-[1.4rem] leading-tight text-charcoal">{c.title}</span>
-                      <span className="mt-2 block text-sm leading-relaxed text-muted">{c.blurb}</span>
-                    </span>
-                    <span className="arrow-dot h-11 w-11 shrink-0 bg-forest text-white" aria-hidden>
+                  <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/80 via-forest-deep/5 to-transparent" aria-hidden />
+                  {n > 0 && (
+                    <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-forest shadow-sm">{n} live</span>
+                  )}
+                  <span className="relative flex items-end justify-between gap-4 p-6">
+                    <h3 className="font-display text-2xl leading-tight text-white">{c.title}</h3>
+                    <span className="arrow-dot h-11 w-11 shrink-0 bg-white text-forest" aria-hidden>
                       <IconArrowRight size={18} />
                     </span>
-                  </div>
+                  </span>
                 </Link>
               </li>
             );
           })}
         </ul>
-        <div data-reveal className="mt-10 flex flex-col items-start justify-between gap-5 rounded-[1.5rem] border border-forest/10 bg-white p-6 md:flex-row md:items-center md:p-8">
-          <p className="max-w-2xl text-lg leading-relaxed text-charcoal">
-            <span className="font-display text-xl">Not seeing the right home?</span>{" "}
-            <span className="text-muted">Share your brief and we&rsquo;ll shortlist verified options from owners and our broker network.</span>
-          </p>
-          <ArrowLink href="/share-requirement/">Share your requirement</ArrowLink>
+        <div data-reveal className="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-xs text-muted">Photographs are representative.</p>
+          <Link href="/share-requirement/" className="group inline-flex items-center gap-2 font-medium text-forest">
+            Can&rsquo;t find it? Share your requirement
+            <span className="arrow-dot h-8 w-8 bg-forest text-white" aria-hidden>
+              <IconArrowRight size={15} />
+            </span>
+          </Link>
         </div>
       </div>
     </section>
@@ -240,7 +229,7 @@ export function CategoryGrid({ counts, hasListings }: { counts: Record<string, n
 export function LocalitiesSection({ counts }: { counts: Record<string, number> }) {
   const byRegion = (slug: string) => PUBLISHED_LOCALITIES.filter((l) => l.region === slug);
   const live = (slug: string) => byRegion(slug).reduce((sum, l) => sum + (counts[l.slug] ?? 0), 0);
-  const southTop = byRegion("south-delhi").slice(0, 8);
+  const southTop = byRegion("south-delhi").slice(0, 6);
   return (
     <section className="py-16 md:py-28" aria-labelledby="areas-title">
       <div className="container-x">
@@ -252,7 +241,6 @@ export function LocalitiesSection({ counts }: { counts: Record<string, number> }
                 Rooted in South Delhi. <span className="accent">Trusted across the NCR.</span>
               </>
             }
-            lede="Our home ground is Green Park and Hauz Khas. From there we serve South and central Delhi, West Delhi and Dwarka, Gurugram and Noida."
             action={
               <ButtonLink href="/areas/" variant="secondary">
                 All areas <IconArrowRight size={18} />
@@ -264,23 +252,18 @@ export function LocalitiesSection({ counts }: { counts: Record<string, number> }
           {REGIONS.map((r, i) => {
             const big = i === 0;
             const n = live(r.slug);
-            const areas = byRegion(r.slug).length;
             return (
               <li key={r.slug} data-reveal style={stagger(i)} className={big ? "md:col-span-2 md:row-span-2" : ""}>
                 <Link href={`/areas/${r.slug}/`} className="group lift relative flex h-full flex-col justify-end overflow-hidden rounded-[1.5rem] text-white">
                   <div className="zoom-img absolute inset-0">
                     <Photo slot={REGION_PHOTO[r.slug]} alt="" label="none" sizes={big ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 100vw"} />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/85 via-forest-deep/25 to-transparent" aria-hidden />
+                  <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/80 via-forest-deep/10 to-transparent" aria-hidden />
                   <div className="relative flex items-end justify-between gap-4 p-6">
                     <div>
                       <p className="text-xs font-medium uppercase tracking-[0.16em] text-champagne-soft">{r.city}</p>
-                      <h3 className={`mt-1 font-display text-white ${big ? "text-4xl" : "text-2xl"}`}>{r.name}</h3>
-                      <p className="mt-1.5 text-sm text-white/80">
-                        {n > 0 ? `${n} live listing${n === 1 ? "" : "s"} · ` : ""}
-                        {areas > 0 ? `${areas} area guide${areas === 1 ? "" : "s"}` : "Area guide"}
-                      </p>
-                      {big && <p className="mt-3 hidden max-w-md text-[0.95rem] leading-relaxed text-white/85 md:block">{r.summary}</p>}
+                      <h3 className={`mt-1 font-display text-white ${big ? "text-4xl md:text-5xl" : "text-2xl"}`}>{r.name}</h3>
+                      {n > 0 && <p className="mt-1.5 text-sm text-white/80">{`${n} live listing${n === 1 ? "" : "s"}`}</p>}
                     </div>
                     <span className="arrow-dot h-11 w-11 shrink-0 bg-white text-forest" aria-hidden>
                       <IconArrowRight size={18} />
@@ -292,18 +275,18 @@ export function LocalitiesSection({ counts }: { counts: Record<string, number> }
           })}
         </ul>
         <div data-reveal className="mt-8 flex flex-wrap items-center gap-2">
-          <span className="mr-2 text-sm text-muted">Popular in South Delhi:</span>
           {southTop.map((l) => (
             <Link
               key={l.slug}
               href={`/areas/${l.slug}/`}
-              className="press rounded-full border border-forest/15 bg-white px-4 py-2 text-sm text-forest hover:border-forest/45"
+              className="press inline-flex items-center gap-1.5 rounded-full border border-forest/15 bg-white px-4 py-2 text-sm text-forest hover:border-forest/45"
             >
+              <IconMapPin size={14} />
               {l.name}
             </Link>
           ))}
         </div>
-        <p className="mt-6 text-xs text-muted">Area photographs are representative and do not show specific properties.</p>
+        <p className="mt-6 text-xs text-muted">Area photographs are representative.</p>
       </div>
     </section>
   );
@@ -312,39 +295,33 @@ export function LocalitiesSection({ counts }: { counts: Record<string, number> }
 export function ProcessSection() {
   return (
     <section className="bg-surface py-16 md:py-28" aria-labelledby="process-title">
-      <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-28">
-            <div id="process-title">
-              <SectionHeading
-                eyebrow="How we work"
-                title={
-                  <>
-                    A calmer way to <span className="accent">find property</span>
-                  </>
-                }
-                lede="Four clear steps, one consultant — and nothing shared with you until it has been checked."
-              />
-            </div>
-            <div data-reveal="scale" className="relative mt-10 hidden aspect-[4/3] overflow-hidden rounded-[1.5rem] lg:block">
-              <Photo slot="consult-keys" sizes="40vw" />
-            </div>
+      <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
+        <div data-reveal="scale" className="organic relative aspect-[4/3] overflow-hidden lg:col-span-6 lg:aspect-[5/6]">
+          <Photo slot="consult-keys" sizes="(min-width: 1024px) 45vw, 100vw" />
+        </div>
+        <div className="lg:col-span-6">
+          <div id="process-title">
+            <SectionHeading
+              eyebrow="How we work"
+              title={
+                <>
+                  A calmer way to <span className="accent">find property</span>
+                </>
+              }
+            />
+          </div>
+          <ol className="mt-10 border-t border-forest/10">
+            {PROCESS.map((s, i) => (
+              <li key={s.step} data-reveal style={stagger(i)} className="flex items-baseline gap-6 border-b border-forest/10 py-5">
+                <span className="w-8 shrink-0 font-display text-lg text-gold-ink">{s.step}</span>
+                <span className="font-display text-xl text-charcoal md:text-2xl">{s.title}</span>
+              </li>
+            ))}
+          </ol>
+          <div data-reveal style={stagger(4)} className="mt-10">
+            <ArrowLink href="/share-requirement/">Start with your brief</ArrowLink>
           </div>
         </div>
-        <ol className="relative space-y-4 lg:col-span-7">
-          {PROCESS.map((s, i) => (
-            <li key={s.step} data-reveal style={stagger(i)} className="flex gap-5 rounded-[1.5rem] border border-forest/[0.08] bg-white p-6 md:gap-7 md:p-8">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-forest font-display text-lg text-champagne">{s.step}</span>
-              <div>
-                <h3 className="font-display text-2xl text-charcoal">{s.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{s.body}</p>
-              </div>
-            </li>
-          ))}
-          <li data-reveal style={stagger(4)} className="pt-4">
-            <ArrowLink href="/share-requirement/">Start with your brief</ArrowLink>
-          </li>
-        </ol>
       </div>
     </section>
   );
@@ -352,6 +329,7 @@ export function ProcessSection() {
 
 const SERVICE_ICONS = { buy: IconHome, sell: IconHandshake, rent: IconKey, commercial: IconBuilding, lease: IconDocument } as const;
 
+/** Five services as icon tiles — a name and a symbol, no paragraphs. */
 export function ServicesSection() {
   return (
     <section className="py-16 md:py-28" aria-labelledby="services-title">
@@ -365,35 +343,26 @@ export function ServicesSection() {
                 Whatever your <span className="accent">next move</span>
               </>
             }
-            lede="Buying, selling, renting, commercial property and leasing — handled with the same care."
           />
         </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {SERVICES.map((s, i) => {
             const Icon = SERVICE_ICONS[s.key];
             return (
-              <Link
-                key={s.key}
-                href={s.href}
-                data-reveal
-                style={stagger(i)}
-                className="group lift flex flex-col rounded-[1.5rem] border border-forest/[0.08] bg-white p-6 shadow-[var(--shadow-card)]"
-              >
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ivory text-forest transition-colors duration-300 group-hover:bg-forest group-hover:text-champagne">
-                  <Icon size={22} />
-                </span>
-                <h3 className="mt-6 font-display text-[1.4rem] text-charcoal">{s.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.body}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-forest">
-                  Learn more
-                  <span className="arrow-dot h-7 w-7 bg-ivory" aria-hidden>
-                    <IconArrowRight size={14} />
+              <li key={s.key} data-reveal style={stagger(i)} className="last:col-span-2 sm:last:col-span-1">
+                <Link
+                  href={s.href}
+                  className="group lift flex h-full flex-col items-center gap-5 rounded-[1.5rem] bg-white px-4 py-9 text-center shadow-[var(--shadow-card)]"
+                >
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-forest text-champagne transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.06]">
+                    <Icon size={26} />
                   </span>
-                </span>
-              </Link>
+                  <span className="font-display text-xl text-charcoal">{s.title}</span>
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );
@@ -404,35 +373,21 @@ export function OwnersSection() {
     <section className="pb-16 md:pb-28" aria-labelledby="owners-title">
       <div className="container-x">
         <div data-reveal="scale" className="grid overflow-hidden rounded-[2rem] bg-forest-deep text-ivory lg:grid-cols-12">
-          <div className="relative min-h-[18rem] lg:col-span-5">
-            <Photo slot="type-independent-house" sizes="(min-width: 1024px) 40vw, 100vw" />
-            <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/60 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-forest-deep/30" aria-hidden />
+          <div className="relative min-h-[18rem] lg:col-span-6 lg:min-h-[30rem]">
+            <Photo slot="type-independent-house" sizes="(min-width: 1024px) 50vw, 100vw" />
           </div>
-          <div className="p-7 md:p-12 lg:col-span-7">
-            <p className="chip chip-light">For property owners</p>
+          <div className="flex flex-col justify-center p-7 md:p-14 lg:col-span-6">
+            <p className="chip chip-light self-start">For property owners</p>
             <h2 id="owners-title" className="display-lg mt-5 text-ivory">
-              Selling or renting out? Work with people who <span className="accent-light">know your street.</span>
+              Selling or renting out? <span className="accent-light">We know your street.</span>
             </h2>
-            <p className="mt-5 max-w-xl leading-relaxed text-ivory/80">
-              We price against genuinely comparable properties, present your home honestly, and bring only buyers or tenants who have been qualified first.
-              Prefer discretion? We can market privately to a short list of serious buyers.
-            </p>
-            <ul className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
-              {["Realistic, comparable-based pricing", "Honest presentation and photographs", "Qualified visits only", "Paperwork coordinated to registration"].map((t) => (
-                <li key={t} className="flex items-start gap-3 text-[0.95rem] text-ivory/90">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-champagne text-forest-deep">
-                    <IconCheck size={12} />
-                  </span>
-                  {t}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-5 max-w-md leading-relaxed text-ivory/75">Fair pricing, qualified visits, paperwork handled.</p>
             <div className="mt-10 flex flex-wrap gap-3">
               <ArrowLink href="/sell-property/" tone="gold">
                 Sell your property
               </ArrowLink>
               <ButtonLink href="/sell-property/?mode=rent-out" variant="outline-light" size="lg">
-                Rent out your property
+                Rent out
               </ButtonLink>
             </div>
           </div>
@@ -457,7 +412,6 @@ export function PrinciplesSection() {
                 Promises you can <span className="accent">hold us to</span>
               </>
             }
-            lede="No pressure tactics, no exaggerated claims — just clear advice and properties that have been checked."
           />
         </div>
         <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -465,11 +419,11 @@ export function PrinciplesSection() {
             const Icon = icons[i] ?? IconShield;
             return (
               <li key={p.title} data-reveal style={stagger(i % 3)} className="rounded-[1.5rem] bg-white p-7 shadow-[var(--shadow-card)]">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-champagne/60 text-gold-ink">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-forest text-champagne">
                   <Icon size={22} />
                 </span>
                 <h3 className="mt-5 font-display text-xl text-charcoal">{p.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{p.body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
               </li>
             );
           })}
@@ -492,7 +446,6 @@ export function InsightsSection() {
                 Know before <span className="accent">you decide</span>
               </>
             }
-            lede="Practical guides on buying, selling and renting in Delhi NCR."
             action={
               <ButtonLink href="/insights/" variant="secondary">
                 All insights <IconArrowRight size={18} />
@@ -503,7 +456,7 @@ export function InsightsSection() {
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {items.map((a, i) => (
             <div key={a.slug} data-reveal style={stagger(i)}>
-              <ArticleCard slug={a.slug} title={a.title} description={a.description} category={a.category} date={a.publishedAt} minutes={a.readingMinutes} />
+              <ArticleCard slug={a.slug} title={a.title} category={a.category} date={a.publishedAt} minutes={a.readingMinutes} />
             </div>
           ))}
         </div>
@@ -512,7 +465,22 @@ export function InsightsSection() {
   );
 }
 
-export function ArticleCard({ slug, title, description, category, date, minutes }: { slug: string; title: string; description: string; category: string; date: string; minutes: number }) {
+export function ArticleCard({
+  slug,
+  title,
+  description,
+  category,
+  date,
+  minutes,
+}: {
+  slug: string;
+  title: string;
+  /** Optional: omitted on the homepage, where the title carries the card. */
+  description?: string;
+  category: string;
+  date: string;
+  minutes: number;
+}) {
   return (
     <article className="group lift relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-white shadow-[var(--shadow-card)]">
       <div className="zoom-img relative aspect-[16/10] overflow-hidden">
@@ -520,12 +488,12 @@ export function ArticleCard({ slug, title, description, category, date, minutes 
         <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-forest shadow-sm">{category}</span>
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-[1.35rem] leading-snug text-charcoal">
+        <h3 className="flex-1 font-display text-[1.35rem] leading-snug text-charcoal">
           <Link href={`/insights/${slug}/`} className="after:absolute after:inset-0 after:content-['']">
             {title}
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">{description}</p>
+        {description && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{description}</p>}
         <p className="mt-5 flex items-center justify-between text-xs text-muted">
           <span>
             <time dateTime={date}>{formatDate(date)}</time> · {minutes} min read

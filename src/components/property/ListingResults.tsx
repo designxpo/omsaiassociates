@@ -20,8 +20,8 @@ export async function ListingResults({
   filters,
   basePath,
   briefAnchor = "#share-requirement",
-  emptyTitle = "No live listings match this search yet",
-  emptyBody = "Much of our inventory is shared privately with clients rather than published. Share this brief and a consultant will check current availability from owners and our broker network.",
+  emptyTitle = "Most of our homes are shared privately",
+  emptyBody = "Share your brief — we'll send verified options that match.",
   omitFromLinks = [],
 }: {
   filters: SearchFilters;

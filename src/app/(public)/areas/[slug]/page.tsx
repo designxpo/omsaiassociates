@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ReadMore } from "@/components/ui/ReadMore";
+import { firstSentence } from "@/lib/format";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -74,7 +76,7 @@ export default async function AreaPage({ params }: { params: Params }) {
               />
               <p className="chip chip-light mt-8">{l.city} · {r.name}</p>
               <h1 className="mt-3 max-w-3xl display-lg">Property in {l.name}</h1>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ivory/85">{l.summary}</p>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-ivory/85">{firstSentence(l.summary)}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <ButtonLink href={`/buy/?locality=${l.slug}`} variant="gold">
                   Buy in {l.name}
@@ -95,9 +97,7 @@ export default async function AreaPage({ params }: { params: Params }) {
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="prose-osa text-[1.05rem] text-charcoal lg:col-span-7">
             <h2 className="font-display text-3xl text-forest">Living in {l.name}</h2>
-            {l.intro.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
-            ))}
+            <ReadMore paragraphs={l.intro} label={`More about ${l.name}`} />
           </div>
           <aside className="lg:col-span-5">
             <div className="card p-6">
@@ -248,7 +248,7 @@ async function RegionView({ slug }: { slug: string }) {
                 ]}
               />
               <h1 className="mt-8 max-w-3xl display-lg">Property in {r.name}</h1>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ivory/85">{r.summary}</p>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-ivory/85">{firstSentence(r.summary)}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <ButtonLink href={`/buy/?locality=${r.slug}`} variant="gold">
                   Buy in {r.name}
@@ -264,9 +264,7 @@ async function RegionView({ slug }: { slug: string }) {
       <section className="py-14 md:py-20">
         <div className="container-x grid gap-10 lg:grid-cols-12">
           <div className="prose-osa text-[1.05rem] lg:col-span-7">
-            {r.intro.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
-            ))}
+            <ReadMore paragraphs={r.intro} label={`More about ${r.name}`} />
           </div>
           <aside className="lg:col-span-5">
             <div className="card p-6">

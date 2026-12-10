@@ -7,7 +7,6 @@ import {
   InsightsSection,
   LocalitiesSection,
   OwnersSection,
-  PrinciplesSection,
   ProcessSection,
   ServicesSection,
 } from "@/components/sections/home";
@@ -34,14 +33,13 @@ export default async function HomePage() {
       <HomeHero />
       <AboutIntro />
       <FeaturedProperties items={featured} />
-      <CategoryGrid counts={typeCounts} hasListings={featured.length > 0} />
+      <CategoryGrid counts={typeCounts} />
       <LocalitiesSection counts={localityCounts} />
       <ProcessSection />
       <ServicesSection />
       <OwnersSection />
-      <PrinciplesSection />
       <InsightsSection />
-      <FAQSection faqs={HOME_FAQS} lede="Straight answers about how we work." />
+      <FAQSection faqs={HOME_FAQS} />
       <BriefSection placement="home_brief" />
       <FinalCTA />
     </>

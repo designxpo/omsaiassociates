@@ -77,3 +77,8 @@ export function telLink(phone: string | null | undefined): string | null {
   if (digits.length < 10) return null;
   return `tel:+${digits.length === 10 ? `91${digits}` : digits}`;
 }
+
+/** The opening sentence of a passage — used where a page shows one line of support copy. */
+export function firstSentence(text: string): string {
+  return text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text;
+}

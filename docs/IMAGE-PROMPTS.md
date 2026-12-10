@@ -7,7 +7,8 @@ The site is designed around photography. Every image position is a named **slot*
 1. Generate (e.g. in ChatGPT) or license a photo for a slot using the prompt below. Landscape originals of at least 2400px wide work best.
 2. Save it as `assets/photos/<slot>.jpg` (or `.png` / `.webp`) — the file name must be exactly the slot name.
 3. Run `npm run images`. This writes `public/images/<slot>.webp` and records it in `src/content/image-manifest.json`.
-4. Commit both, and redeploy.
+4. If you replaced `hero-home`, run `npm run og` to rebuild the social-share image.
+5. Commit the changes, and redeploy.
 
 ## Honesty rules
 

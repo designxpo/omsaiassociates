@@ -3,15 +3,15 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
-import { IconArrowRight } from "@/components/ui/icons";
+import { IconArrowRight, IconCalendar, IconDocument, IconHandshake, IconHome, IconMapPin, IconShield } from "@/components/ui/icons";
 import { Photo } from "@/components/ui/Photo";
-import { PrinciplesSection, ProcessSection, ServicesSection } from "@/components/sections/home";
+import { PrinciplesSection, ProcessSection } from "@/components/sections/home";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { REGIONS } from "@/content/regions";
-import { localitiesInRegion } from "@/content/localities";
 import { BRAND, SITE_URL } from "@/content/site";
+import { REGION_PHOTO } from "@/content/images";
 import { getSettings } from "@/lib/settings";
 import { pageMetadata } from "@/lib/seo";
 
@@ -46,12 +46,12 @@ const FAQS = [
 export default async function AboutPage() {
   const s = await getSettings();
   const facts = [
-    { k: "Focus", v: "South Delhi, central Delhi, West Delhi, Gurugram and Noida" },
-    { k: "Property", v: "Builder floors, houses, apartments, commercial space and plots" },
-    { k: "Services", v: "Buying, selling, renting and leasing" },
-    { k: "Approach", v: "Consultancy-led, with options checked before they are shared" },
-    ...(s.foundingYear ? [{ k: "Established", v: String(s.foundingYear) }] : []),
-    ...(s.reraNumber ? [{ k: "RERA registration", v: s.reraNumber }] : []),
+    { icon: IconMapPin, k: "Focus", v: "Delhi · Gurugram · Noida" },
+    { icon: IconHome, k: "Property", v: "Homes, commercial and plots" },
+    { icon: IconHandshake, k: "Services", v: "Buy · Sell · Rent · Lease" },
+    { icon: IconShield, k: "Approach", v: "Checked before it is shared" },
+    ...(s.foundingYear ? [{ icon: IconCalendar, k: "Established", v: String(s.foundingYear) }] : []),
+    ...(s.reraNumber ? [{ icon: IconDocument, k: "RERA registration", v: s.reraNumber }] : []),
   ];
   return (
     <>
@@ -65,11 +65,8 @@ export default async function AboutPage() {
               <h1 className="mt-5 display-xl text-charcoal">
                 More than just <span className="accent">real estate.</span>
               </h1>
-              <p className="mt-6 text-lg leading-relaxed text-muted">
-                A home or a workplace is one of the most important decisions a family or a business makes. {BRAND.name} exists to make that
-                decision calmer and clearer — with personal guidance, properties that have been checked, and honest advice at every step.
-              </p>
-              <p className="mt-4 font-display text-xl italic text-forest">{BRAND.tagline}</p>
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">Calmer, clearer property decisions — with a consultant who checks first.</p>
+              <p className="mt-4 font-display text-lg text-forest">{BRAND.tagline}</p>
             </div>
             <div className="lg:col-span-6">
               <div className="organic relative aspect-[5/4] overflow-hidden">
@@ -81,39 +78,24 @@ export default async function AboutPage() {
       </section>
 
       <section className="py-16 md:py-24" aria-labelledby="who-title">
-        <div className="container-x grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="container-x">
+          <div className="mx-auto max-w-3xl text-center" data-reveal>
             <h2 id="who-title" className="display-lg text-charcoal">
               Who we are
             </h2>
-            <div className="mt-6 rounded-[1.25rem] border-l-4 border-champagne bg-white p-6 shadow-[var(--shadow-card)]">
-              <p className="text-[1.08rem] leading-relaxed text-charcoal">
-                {BRAND.name} is a real estate consultancy serving Delhi, Gurugram, Noida and the wider NCR. We help buyers, sellers, tenants,
-                landlords and businesses with residential and commercial property through a personal, verification-first process.
-              </p>
-            </div>
-            <div className="prose-osa mt-8 text-[1.05rem] text-charcoal">
-              <p>
-                Much of the best property in Delhi NCR never reaches a public listing. It changes hands through owners, families and brokers who
-                trust each other. Our role is to know that market, understand exactly what you need, and bring you only the options worth your
-                time.
-              </p>
-              <p>
-                Before we share a property, we confirm with the owner that it is available and check the facts that matter — the asking price,
-                size, floor, parking and the paperwork behind it. When you decide to go ahead, we stay with you through visits, negotiation and
-                documentation, working alongside your lawyer for the legal steps.
-              </p>
-              <p>
-                For owners, we offer the same care: realistic pricing based on comparable properties, honest presentation, and visits only from
-                buyers or tenants who have been qualified first — with the option of private marketing when discretion matters.
-              </p>
-            </div>
+            <p className="mt-6 text-lg leading-relaxed text-muted md:text-xl">
+              A real estate consultancy for Delhi, Gurugram and Noida — helping buyers, sellers, tenants, landlords and businesses through a personal,
+              verification-first process.
+            </p>
           </div>
-          <dl className="grid content-start gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-            {facts.map((x) => (
-              <div key={x.k} className="rounded-2xl border border-border bg-white/70 p-5">
-                <dt className="eyebrow">{x.k}</dt>
-                <dd className="mt-2 text-[0.98rem] leading-snug text-forest">{x.v}</dd>
+          <dl className={`mt-12 grid gap-4 sm:grid-cols-2 ${facts.length > 4 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+            {facts.map((x, i) => (
+              <div key={x.k} data-reveal style={{ "--i": i } as React.CSSProperties} className="flex flex-col items-center rounded-[1.5rem] bg-white px-5 py-8 text-center shadow-[var(--shadow-card)]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-forest text-champagne">
+                  <x.icon size={21} />
+                </span>
+                <dt className="eyebrow mt-5">{x.k}</dt>
+                <dd className="mt-2 font-display text-lg text-charcoal">{x.v}</dd>
               </div>
             ))}
           </dl>
@@ -121,7 +103,6 @@ export default async function AboutPage() {
       </section>
 
       <PrinciplesSection />
-      <ServicesSection />
       <ProcessSection />
 
       <section className="bg-surface py-16 md:py-24" aria-labelledby="where-title">
@@ -130,40 +111,35 @@ export default async function AboutPage() {
             <SectionHeading
               eyebrow="Where we work"
               title="Delhi, Gurugram and Noida"
-              lede="Our consultants focus on a defined set of neighbourhoods, so the advice you receive is grounded in local knowledge."
-              action={
+                            action={
                 <ButtonLink href="/areas/" variant="secondary">
                   All areas <IconArrowRight size={18} />
                 </ButtonLink>
               }
             />
           </div>
-          <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {REGIONS.map((r) => {
-              const locs = localitiesInRegion(r.slug).slice(0, 6);
-              return (
-                <li key={r.slug} className="rounded-[var(--radius-card)] border border-border bg-white p-6">
-                  <h3 className="font-display text-xl text-forest">
-                    <Link href={`/areas/${r.slug}/`} className="hover:underline">
-                      {r.name}
-                    </Link>
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{r.summary}</p>
-                  {locs.length > 0 && (
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {locs.map((l) => (
-                        <li key={l.slug}>
-                          <Link href={`/areas/${l.slug}/`} className="inline-flex rounded-full border border-border px-3 py-1 text-xs text-forest hover:border-forest/40">
-                            {l.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              );
-            })}
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {REGIONS.map((r, i) => (
+              <li key={r.slug} data-reveal style={{ "--i": i % 3 } as React.CSSProperties}>
+                <Link href={`/areas/${r.slug}/`} className="group lift relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-[1.5rem] text-white">
+                  <div className="zoom-img absolute inset-0">
+                    <Photo slot={REGION_PHOTO[r.slug] ?? "region-south-delhi"} alt="" label="none" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" />
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/80 via-forest-deep/5 to-transparent" aria-hidden />
+                  <span className="relative flex items-end justify-between gap-4 p-6">
+                    <span>
+                      <span className="block text-xs font-medium uppercase tracking-[0.16em] text-champagne-soft">{r.city}</span>
+                      <span className="mt-1 block font-display text-2xl">{r.name}</span>
+                    </span>
+                    <span className="arrow-dot h-11 w-11 shrink-0 bg-white text-forest" aria-hidden>
+                      <IconArrowRight size={18} />
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
           </ul>
+          <p className="mt-6 text-xs text-muted">Area photographs are representative.</p>
         </div>
       </section>
 

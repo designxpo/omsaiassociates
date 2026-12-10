@@ -9,7 +9,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ArrowLink, ButtonLink } from "@/components/ui/Button";
 import { Photo } from "@/components/ui/Photo";
 import type { PhotoKey } from "@/content/images";
-import { IconCheck } from "@/components/ui/icons";
+import { IconArrowRight, IconCheck, IconMapPin } from "@/components/ui/icons";
+import { firstSentence } from "@/lib/format";
 import { localityOptionGroups, regionOptions } from "@/content/options";
 import { getLocality } from "@/content/localities";
 import { REGIONS } from "@/content/regions";
@@ -56,8 +57,8 @@ export async function IntentLanding({ cfg, filters }: { cfg: IntentConfig; filte
               <h1 className="display-lg rise mt-5 text-charcoal" style={{ "--i": 1 } as React.CSSProperties}>
                 {cfg.h1}
               </h1>
-              <p className="rise mt-5 max-w-2xl text-lg leading-relaxed text-muted" style={{ "--i": 2 } as React.CSSProperties}>
-                {cfg.lede}
+              <p className="rise mt-5 max-w-xl text-lg leading-relaxed text-muted" style={{ "--i": 2 } as React.CSSProperties}>
+                {firstSentence(cfg.lede)}
               </p>
               <div className="rise mt-8 flex flex-wrap gap-3" style={{ "--i": 3 } as React.CSSProperties}>
                 <ArrowLink href="#share-requirement">Share your requirement</ArrowLink>
@@ -89,12 +90,11 @@ export async function IntentLanding({ cfg, filters }: { cfg: IntentConfig; filte
           <div className="lg:col-span-5">
             <SectionHeading eyebrow="How we help" title={cfg.howTitle} />
           </div>
-          <ol className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+          <ol className="border-t border-forest/10 lg:col-span-7">
             {cfg.how.map((h, i) => (
-              <li key={h.title} className="rounded-[var(--radius-card)] border border-border bg-white p-6">
-                <span className="font-display text-sm text-gold-ink">0{i + 1}</span>
-                <h3 className="mt-2 font-display text-xl text-forest">{h.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{h.body}</p>
+              <li key={h.title} data-reveal style={{ "--i": i } as React.CSSProperties} className="flex items-baseline gap-6 border-b border-forest/10 py-5">
+                <span className="w-8 shrink-0 font-display text-lg text-gold-ink">0{i + 1}</span>
+                <h3 className="font-display text-xl text-charcoal md:text-2xl">{h.title}</h3>
               </li>
             ))}
           </ol>
@@ -109,11 +109,18 @@ export async function IntentLanding({ cfg, filters }: { cfg: IntentConfig; filte
               <li key={l.slug}>
                 <Link
                   href={`/areas/${l.slug}/`}
-                  className="group flex h-full flex-col rounded-2xl border border-border bg-white p-5 transition-colors hover:border-champagne/70"
+                  className="group press flex h-full items-center justify-between gap-3 rounded-2xl border border-border bg-white px-5 py-4 transition-colors hover:border-forest/30"
                 >
-                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-ink">{l.city}</span>
-                  <span className="mt-1 font-display text-lg text-forest">{l.name}</span>
-                  <span className="mt-1 text-sm leading-snug text-muted">{l.tagline}</span>
+                  <span className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ivory text-forest">
+                      <IconMapPin size={16} />
+                    </span>
+                    <span>
+                      <span className="block font-display text-lg leading-tight text-charcoal">{l.name}</span>
+                      <span className="text-xs text-muted">{l.city}</span>
+                    </span>
+                  </span>
+                  <IconArrowRight size={16} className="text-forest/40 transition-colors group-hover:text-forest" />
                 </Link>
               </li>
             ))}

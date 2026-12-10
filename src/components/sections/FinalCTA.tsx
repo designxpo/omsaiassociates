@@ -7,7 +7,7 @@ import { IconPhone, IconWhatsApp } from "@/components/ui/icons";
 
 export async function FinalCTA({
   title = "Looking for the right property?",
-  body = "Speak to a consultant about buying, selling, renting or leasing anywhere in Delhi, Gurugram or the NCR.",
+  body = "Buy, sell, rent or lease — anywhere in Delhi NCR.",
 }: {
   title?: string;
   body?: string;

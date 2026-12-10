@@ -3,7 +3,8 @@
  *
  * Each slot is filled by a file in `public/images/<key>.webp`, produced by
  * `npm run images` from a source file dropped in `assets/photos/<key>.(jpg|png|webp)`.
- * Until a slot is filled, <Photo> renders a quiet tonal surface instead (never an illustration).
+ * Until a slot is filled, <Photo> borrows a related photograph (STAND_INS in Photo.tsx); with no
+ * photographs at all it renders a flat brand surface (never an illustration).
  *
  * `representative: true` marks mood photography (licensed stock or AI-generated) that does NOT show a
  * specific listing or the exact place named beside it. <Photo> labels those, and the terms page explains it.

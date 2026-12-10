@@ -59,26 +59,21 @@ export default async function SellPropertyPage({ searchParams }: { searchParams:
               <h1 className="mt-4 display-lg text-charcoal">
                 {rentOut ? "Thinking of renting out your property?" : "Thinking of selling your property?"}
               </h1>
-              <p className="mt-5 text-lg leading-relaxed text-muted">
-                Share a few details and a consultant will get in touch to understand your property and your goals. We&rsquo;ll give you a
-                realistic view of the market, present your property honestly and bring only {rentOut ? "tenants" : "buyers"} who have been qualified
-                first.
+              <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
+                Honest pricing and only qualified {rentOut ? "tenants" : "buyers"} — with a consultant beside you.
               </p>
-              <ul className="mt-8 space-y-4">
+              <ul className="mt-8 border-t border-forest/10">
                 {[
-                  { icon: IconHandshake, t: "Realistic pricing", b: "An asking range based on genuinely comparable properties." },
-                  { icon: IconUsers, t: `Qualified ${rentOut ? "tenants" : "buyers"} only`, b: "Budget, timeline and intent checked before any visit." },
-                  { icon: IconLock, t: "Your privacy, your choice", b: "Public listing or private marketing — exact address shared only with your permission." },
-                  { icon: IconDocument, t: "Paperwork coordinated", b: rentOut ? "Clear agreements and tenant verification." : "Documents organised early, with support through to registration." },
+                  { icon: IconHandshake, t: "Realistic pricing" },
+                  { icon: IconUsers, t: `Qualified ${rentOut ? "tenants" : "buyers"} only` },
+                  { icon: IconLock, t: "Your privacy, your choice" },
+                  { icon: IconDocument, t: "Paperwork coordinated" },
                 ].map((x) => (
-                  <li key={x.t} className="flex gap-4">
-                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-gold-ink shadow-[var(--shadow-card)]">
-                      <x.icon size={20} />
+                  <li key={x.t} className="flex items-center gap-4 border-b border-forest/10 py-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest text-champagne">
+                      <x.icon size={19} />
                     </span>
-                    <span>
-                      <span className="block font-display text-lg text-forest">{x.t}</span>
-                      <span className="block text-sm leading-relaxed text-muted">{x.b}</span>
-                    </span>
+                    <span className="font-display text-lg text-charcoal">{x.t}</span>
                   </li>
                 ))}
               </ul>

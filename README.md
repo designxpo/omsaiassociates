@@ -30,6 +30,7 @@ Without `DATABASE_URL`, the app uses an embedded database in `./.data/pglite` an
 | `npm run typecheck` | TypeScript, no output |
 | `npm test` | Unit and database tests (Vitest, in-memory database) |
 | `npm run images` | Converts photos in `assets/photos/` into `public/images/` (see below) |
+| `npm run og` | Rebuilds the social-share image `public/og-default.jpg` from the hero photo |
 
 ## Deploying (Vercel + Supabase)
 
