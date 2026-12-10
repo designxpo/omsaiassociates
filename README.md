@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Om Sai Associates — website and lead admin
 
-## Getting Started
+Public website and private admin panel for Om Sai Associates, a real estate consultancy serving Delhi, Gurugram, Noida and the NCR.
 
-First, run the development server:
+- **Public site**: home, buy / rent / commercial / leasing landing pages, property search and detail pages, sell or rent out, share a requirement, 5 region and 31 locality guides, insights (guides), about, contact, privacy and terms.
+- **Admin panel** (`/admin/`): leads dashboard, lead list and detail with status, notes, follow-ups and assignment, manual lead entry, CSV export; listings with a verification checklist, photo upload, owner and broker sources, CSV import; settings; team and roles; integration log.
+- **Lead pipeline**: every enquiry is saved to the database first, scored (hot / warm / cold), then emailed to the team and sent to Taco AI in the background. A delivery failure never loses a lead; failed deliveries can be retried from the admin.
+
+Stack: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4, Postgres (Supabase in production, embedded PGlite in development), Resend for email.
+
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # then fill in ADMIN_SESSION_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD
+npm install
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without `DATABASE_URL`, the app uses an embedded database in `./.data/pglite` and applies the migrations in `supabase/migrations` automatically. Uploaded photos go to `./.data/uploads`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**First admin sign-in**: open `/admin/login/` and sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD`. That creates the Super Admin. Change the password under *My account*, then add the team under *Team*.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build and server |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript, no output |
+| `npm test` | Unit and database tests (Vitest, in-memory database) |
+| `npm run images` | Converts photos in `assets/photos/` into `public/images/` (see below) |
 
-To learn more about Next.js, take a look at the following resources:
+## Deploying (Vercel + Supabase)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create a Supabase project. Copy the **Transaction pooler** connection string into `DATABASE_URL`. Migrations run on first request.
+2. In Supabase Storage, create a **public** bucket called `property-media`; set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
+3. Set `NEXT_PUBLIC_SITE_URL` to the live domain (no trailing slash), plus `ADMIN_SESSION_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME`.
+4. For lead emails: verify your domain in Resend and set `RESEND_API_KEY`, `EMAIL_FROM` and a recipient (Admin → Settings, or `LEAD_NOTIFICATION_EMAIL`).
+5. Taco AI: see [docs/TACO-AI-INTEGRATION.md](docs/TACO-AI-INTEGRATION.md).
+6. Analytics and search consoles: `NEXT_PUBLIC_GA_ID` or `NEXT_PUBLIC_GTM_ID`, `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All secrets live in environment variables only; `.env.example` lists every name with no values. Preview deployments are blocked from indexing automatically.
 
-## Deploy on Vercel
+## Photography
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The design is built around photographs. Each image position is a named slot (`src/content/images.ts`). Until a slot has a file, the site shows a quiet tonal surface. To fill one, save the photo as `assets/photos/<slot>.jpg` and run `npm run images`. Prompts for every slot, and the rules for using representative imagery honestly, are in [docs/IMAGE-PROMPTS.md](docs/IMAGE-PROMPTS.md).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Real listing photos are uploaded per property in **Admin → Listings**.
+
+## Roles
+
+| Role | Can |
+| --- | --- |
+| Super Admin | Everything, including deleting leads and listings and managing the team |
+| Admin | Everything except deletions and team management |
+| Agent | Dashboard and their **assigned** leads only; edit (not publish) listings |
+| Content Editor | Edit listing content only; no leads, no owner or broker details |
+
+Permissions are checked on the server for every page, action and API route (`src/lib/auth/permissions.ts`).
+
+## What is public, and what never is
+
+Public pages show only listings that are **published and available**. Owner and broker contacts, the private address, commission and internal notes are never sent to the browser on public pages. Publishing a listing requires the availability and owner-permission checks to be ticked.
+
+## More
+
+- [docs/SEO-AEO-GEO-PLAN.md](docs/SEO-AEO-GEO-PLAN.md): search, answer-engine and AI-search plan for Delhi NCR.
+- [docs/TACO-AI-INTEGRATION.md](docs/TACO-AI-INTEGRATION.md): the Taco AI connector and what is still needed from Taco AI.
+- [docs/CONTENT-NEEDED.md](docs/CONTENT-NEEDED.md): business details and content to supply before launch.
+- [docs/IMAGE-PROMPTS.md](docs/IMAGE-PROMPTS.md): photography slots and prompts.
